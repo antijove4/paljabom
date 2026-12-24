@@ -548,6 +548,227 @@
     };
   }
 
+  /* =============================================================
+     6. 무료 미니 궁합 (두 사람 사주 비교 · 본문 약 250~330자)
+        - 일간: 천간합 / 상생 / 정극·편극 / 같은 기운
+        - 일지(배우자궁): 육합 · 삼합 · 충 · 형 · 원진
+        - 연지(띠): 삼합 · 육합 · 상충 · 형 · 원진
+        - 오행: 한쪽에게 부족한 오행을 상대가 채워 주는 정도
+     ============================================================= */
+  var GH_YUK = [[0, 1], [2, 11], [3, 10], [4, 9], [5, 8], [6, 7]];
+  var GH_SAM = [[8, 0, 4], [11, 3, 7], [2, 6, 10], [5, 9, 1]];
+  var GH_CHUNG = [[0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11]];
+  var GH_HYUNG = [[1, 10], [10, 7], [1, 7], [2, 5], [5, 8], [2, 8], [0, 3]];
+  var GH_JAHYUNG = [4, 6, 9, 11];
+  var GH_WONJIN = [[0, 7], [1, 6], [2, 9], [3, 8], [4, 11], [5, 10]];
+
+  function ghInPairs(list, a, b) {
+    for (var i = 0; i < list.length; i++) {
+      if ((list[i][0] === a && list[i][1] === b) || (list[i][1] === a && list[i][0] === b)) return true;
+    }
+    return false;
+  }
+  function ghBranchPair(b1, b2) {
+    if (b1 === b2) return GH_JAHYUNG.indexOf(b1) >= 0 ? '형' : '같음';
+    if (ghInPairs(GH_YUK, b1, b2)) return '육합';
+    for (var i = 0; i < GH_SAM.length; i++) {
+      if (GH_SAM[i].indexOf(b1) >= 0 && GH_SAM[i].indexOf(b2) >= 0) return '삼합';
+    }
+    if (ghInPairs(GH_CHUNG, b1, b2)) return '충';
+    if (ghInPairs(GH_HYUNG, b1, b2)) return '형';
+    if (ghInPairs(GH_WONJIN, b1, b2)) return '원진';
+    return null;
+  }
+  function ghStemPair(s1, s2) {
+    if (s1 === s2) return '같음';
+    if (s1 % 5 === s2 % 5) return '천간합';
+    var e1 = STEMS[s1].el, e2 = STEMS[s2].el;
+    if (e1 === e2) return '같음';
+    if ((e1 + 1) % 5 === e2 || (e2 + 1) % 5 === e1) return '상생';
+    return STEMS[s1].yang === STEMS[s2].yang ? '편극' : '정극';
+  }
+  function ghMinEl(counts) {
+    var m = 0;
+    for (var e = 1; e < 5; e++) if (counts[e] < counts[m]) m = e;
+    return m;
+  }
+  // 이름 뒤 '님' (이미 '님'으로 끝나면 한 번만) · 조사 받침 처리
+  function ghHonor(name) {
+    if (!name || name === '나' || name === '상대' || /님$/.test(name)) return name;
+    return name + '님';
+  }
+  function ghJosa(word, withB, noB) {
+    var w = String(word), c = w.charCodeAt(w.length - 1) - 0xAC00;
+    if (c < 0 || c > 11171) return noB;
+    return ((c % 28) !== 0) ? withB : noB;
+  }
+  var GH_STEM_SCORE = { '천간합': 25, '상생': 22, '정극': 16, '같음': 15, '편극': 10 };
+  var GH_DAY_SCORE = { '육합': 25, '삼합': 22, '없음': 15, '같음': 14, '원진': 9, '형': 8, '충': 7 };
+  var GH_YEAR_SCORE = { '육합': 15, '삼합': 13, '같음': 10, '없음': 9, '원진': 6, '형': 6, '충': 5 };
+
+  function ghDateLine(res, inp) {
+    var hourObj = res.hour === null ? null : HOUR_OPTIONS[res.hour];
+    var s;
+    if (res.lunar && (inp.cal === 'lunar' || inp.cal === 'lunarLeap')) {
+      s = '음력 ' + fmtLunar(res.lunar) + ' (양력 ' + fmtSolar(res.solar) + ')';
+    } else {
+      s = '양력 ' + fmtSolar(res.solar) + (res.lunar ? ' (음력 ' + fmtLunar(res.lunar) + ')' : '');
+    }
+    return s + ' · ' + (hourObj ? hourObj.label : '시간 모름');
+  }
+
+  function ghPerson(res, name, inp) {
+    var p = res.pillars;
+    return {
+      name: name,
+      dayPillar: p.day.stem + p.day.branch + '일주',
+      dayMaster: p.day.stem + p.day.branch,
+      dayEl: ELEM_NAMES[STEMS[res.dayStem].el],
+      yearPillar: p.year.stem + p.year.branch,
+      animal: BRANCHES[p.year.branchIdx].animal + '띠',
+      pillars: p,
+      counts: res.counts,
+      totalChars: res.totalChars,
+      dateLine: ghDateLine(res, inp),
+      pillarHanja: [p.hour ? p.hour.hanja : '?', p.day.hanja, p.month.hanja, p.year.hanja].join(' ')
+    };
+  }
+
+  function analyzeGunghap(inpA, inpB) {
+    var nameA = (inpA.name || '').trim() || '나';
+    var nameB = (inpB.name || '').trim() || '상대';
+    var a = calcPillars(inpA);
+    if (!a.ok) return { ok: false, who: 'a', error: a.error, maxDay: a.maxDay, leapMonth: a.leapMonth };
+    var b = calcPillars(inpB);
+    if (!b.ok) return { ok: false, who: 'b', error: b.error, maxDay: b.maxDay, leapMonth: b.leapMonth };
+
+    var eA = STEMS[a.dayStem].el, eB = STEMS[b.dayStem].el;
+    var nEA = ELEM_NAMES[eA], nEB = ELEM_NAMES[eB];
+    var dBranchA = a.pillars.day.branch, dBranchB = b.pillars.day.branch;
+    var yBranchA = a.pillars.year.branch, yBranchB = b.pillars.year.branch;
+    var stemCat = ghStemPair(a.dayStem, b.dayStem);
+    var dayCat = ghBranchPair(a.dayBranch, b.dayBranch) || '없음';
+    var yearCat = ghBranchPair(a.pillars.year.branchIdx, b.pillars.year.branchIdx) || '없음';
+
+    // 오행 보완: 상대가 내게 가장 부족한 오행을 얼마나 갖고 있는지
+    var mA = ghMinEl(a.counts), mB = ghMinEl(b.counts);
+    var needA = a.counts[mA] === 0 ? 1 : a.counts[mA] === 1 ? 0.75 : 0.5;
+    var needB = b.counts[mB] === 0 ? 1 : b.counts[mB] === 1 ? 0.75 : 0.5;
+    var fillA = Math.min(b.counts[mA], 3) / 3;   // B가 A의 빈 오행을 채우는 정도
+    var fillB = Math.min(a.counts[mB], 3) / 3;   // A가 B의 빈 오행을 채우는 정도
+    var compA = needA * fillA, compB = needB * fillB;
+    var ohangRaw = (compA + compB) / 2 * 35;
+
+    var raw = GH_STEM_SCORE[stemCat] + GH_DAY_SCORE[dayCat] + GH_YEAR_SCORE[yearCat] + ohangRaw;
+    var score = Math.round(Math.min(98, Math.max(55, raw * 0.6 + 42)));
+    var keyword;
+    if (score >= 88) keyword = '천생연분';
+    else if (score >= 78) keyword = '찰떡궁합';
+    else if (score >= 68) keyword = '서로를 채우는 인연';
+    else if (score >= 58) keyword = '알수록 깊어지는 사이';
+    else keyword = '다름이 매력인 사이';
+
+    var hA = ghHonor(nameA), hB = ghHonor(nameB);
+    var tA = nameA === '나' ? '나는' : nameA === '상대' ? '상대는' : hA + ghJosa(hA, '은', '는');
+    var tB = nameB === '나' ? '나는' : nameB === '상대' ? '상대는' : hB + ghJosa(hB, '은', '는');
+    var subA = nameA === '나' ? '내가' : hA + ghJosa(hA, '이', '가');
+    var subB = nameB === '나' ? '내가' : hB + ghJosa(hB, '이', '가');
+    var ePair = nEA + '·' + nEB + ghJosa(nEB, '으로', '로');
+
+    // ① 궁합 점수 · 키워드
+    var stemLine;
+    if (stemCat === '천간합') stemLine = '일간이 서로 합(천간합)해 첫눈에 끌리는 인연이에요.';
+    else if (stemCat === '상생') {
+      if ((eA + 1) % 5 === eB) stemLine = hA + '의 ' + nEA + ' 기운이 ' + hB + '의 ' + nEB + ' 기운을 살려 주는 상생이에요.';
+      else stemLine = hB + '의 ' + nEB + ' 기운이 ' + hA + '의 ' + nEA + ' 기운을 살려 주는 상생이에요.';
+    }
+    else if (stemCat === '정극') stemLine = '일간이 ' + ePair + ' 서로 다스리되 음양이 달라 자극과 설렘이 함께 있어요.';
+    else if (stemCat === '편극') stemLine = '일간이 ' + ePair + ' 서로 밀어내는 힘이 있어 끌림과 부딪힘이 모두 강해요.';
+    else stemLine = '일간이 같은 ' + nEA + ' 기운이라 결이 비슷해 편하게 통하는 사이예요.';
+    var s1 = '두 사람의 궁합은 ' + score + '점, 키워드는 “' + keyword + '”예요. '
+      + tA + ' ' + a.pillars.day.stem + dBranchA + '일주, ' + tB + ' ' + b.pillars.day.stem + dBranchB + '일주로, ' + stemLine;
+
+    // ② 잘 맞는 포인트 (최대 2가지)
+    var good = [];
+    if (dayCat === '육합') good.push('일지(배우자궁) ' + dBranchA + dBranchB + '가 육합을 이뤄 가정 자리의 호흡이 잘 맞아요.');
+    else if (dayCat === '삼합') good.push('일지가 ' + dBranchA + dBranchB + ' 삼합을 이뤄 같은 목표를 볼 때 힘이 배로 나요.');
+    if (yearCat === '육합') good.push('띠(연지)도 ' + yBranchA + yBranchB + ' 육합이라 처음 만나도 오래 아는 사이처럼 편해요.');
+    else if (yearCat === '삼합') good.push('띠(연지)도 ' + yBranchA + yBranchB + ' 삼합이라 함께 계획하면 일이 술술 풀려요.');
+    if (fillA >= 0.34 && fillB >= 0.34) good.push(subB + ' ' + hA + '에게 부족한 ' + ELEM_NAMES[mA] + ' 기운을, ' + subA + ' ' + hB + '에게 부족한 ' + ELEM_NAMES[mB] + ' 기운을 채워 줘요.');
+    else if (fillA >= 0.34) good.push(subB + ' ' + hA + '에게 부족한 ' + ELEM_NAMES[mA] + ' 기운을 채워 줘요.');
+    else if (fillB >= 0.34) good.push(subA + ' ' + hB + '에게 부족한 ' + ELEM_NAMES[mB] + ' 기운을 채워 줘요.');
+    if (stemCat === '천간합') good.push('일간이 천간합이라 말이 잘 통하고 함께 있으면 마음이 놓여요.');
+    else if (stemCat === '상생') good.push('일간의 ' + nEA + '·' + nEB + ' 기운이 서로를 살려 주는 상생이라 대화가 잘 통해요.');
+    if (good.length === 0) good.push('서로 다른 기운이 좋은 자극이 돼 새로운 것을 함께 즐기는 점이 잘 맞아요.');
+    if (good.length === 1) good.push('함께 있을 때 서로의 장점이 잘 보여요.');
+    var s2 = good[0] + ' ' + good[1];
+
+    // ③ 부딪히기 쉬운 순간
+    var bad = [];
+    if (dayCat === '충') bad.push('일지가 ' + dBranchA + dBranchB + '로 충(沖)해 바쁜 시기에 서운함이 쌓이기 쉬워요.');
+    else if (dayCat === '형') {
+      if (dBranchA === dBranchB) bad.push('일지가 둘 다 ' + dBranchA + ghJosa(dBranchA, '이라', '라') + ' 자형(刑)이라 사소한 말투가 서운함으로 번지기 쉬워요.');
+      else bad.push('일지가 ' + dBranchA + dBranchB + ghJosa(dBranchB, '으로', '로') + ' 형(刑)해 사소한 말투가 서운함으로 번지기 쉬워요.');
+    }
+    else if (dayCat === '원진') bad.push('일지에 ' + dBranchA + dBranchB + ' 원진이 있어 마음과 달리 표현이 차갑게 들리기 쉬워요.');
+    if (yearCat === '충') bad.push('띠(연지)가 ' + yBranchA + yBranchB + '로 상충해 생활 리듬과 고집이 부딪히기 쉬워요.');
+    else if (yearCat === '형') {
+      if (yBranchA === yBranchB) bad.push('띠(연지)가 같은 ' + yBranchA + ghJosa(yBranchA, '이라', '라') + ' 자형(刑)에 해당해 고집이 겹치기 쉬워요.');
+      else bad.push('띠(연지)가 ' + yBranchA + yBranchB + ghJosa(yBranchB, '으로', '로') + ' 형(刑)해 생활 리듬이 부딪히기 쉬워요.');
+    }
+    else if (yearCat === '원진') bad.push('띠(연지)에 ' + yBranchA + yBranchB + ' 원진이 있어 서운한 마음이 쌓이기 쉬워요.');
+    if (stemCat === '편극') bad.push('일간이 ' + ePair + ' 서로 밀어내 결정을 내릴 때 고집이 부딪히기 쉬워요.');
+    if (dayCat === '같음' && yearCat === '같음') bad.push('일지와 띠가 모두 같아 서로 너무 닮은 고집이 부딪히기 쉬워요.');
+    var s3;
+    if (bad.length) {
+      s3 = bad[0] + ' ' + (dayCat === '충' ? '중요한 이야기는 시간을 정해 두고 천천히 꺼내 주세요.' : '한 박자 쉬었다가 부드럽게 말해 주세요.');
+    } else {
+      s3 = '기운이 서로 무난해 크게 부딪힐 일은 적지만, 바쁠 때 연락이 뜸해지면 서운함이 생기기 쉬워요.';
+    }
+
+    // ④ 오래 가는 한 줄 팁
+    var bumpy = (dayCat === '충' || dayCat === '형' || dayCat === '원진' || yearCat === '충' || yearCat === '형' || yearCat === '원진' || stemCat === '편극');
+    var s4;
+    if (bumpy) s4 = '서운한 일은 “나는 이렇게 느꼈어”로 말하고, 일주일에 한 번은 둘이 산책해 보세요.';
+    else if (stemCat === '천간합' || stemCat === '상생' || dayCat === '육합' || dayCat === '삼합') s4 = '고마움을 하루 한 번 말로 표현하고, 함께 새로 시작하는 일을 하나씩 늘려 가 보세요.';
+    else s4 = '서로 다른 점을 장점으로 바꿔 주는 말을 아끼지 말고, 한 달에 한 번 둘만의 시간을 만들어 보세요.';
+    var colorTxt = LUCKY[mA].color === LUCKY[mB].color ? LUCKY[mA].color : LUCKY[mA].color + '·' + LUCKY[mB].color;
+    s4 += ' 함께 쓰면 좋은 색은 ' + colorTxt + '이에요.';
+
+    var sections = [
+      { key: 'score', no: '①', title: '궁합 점수 · 키워드', text: s1 },
+      { key: 'good', no: '②', title: '잘 맞는 포인트', text: s2 },
+      { key: 'caution', no: '③', title: '부딪히기 쉬운 순간', text: s3 },
+      { key: 'tip', no: '④', title: '오래 가는 한 줄 팁', text: s4 }
+    ];
+    var fullText = sections.map(function (s) { return s.text; }).join(' ');
+
+    var stemLabel = stemCat === '같음' ? '같은 기운' : stemCat;
+    var dayLabel = dayCat === '없음' ? '무난' : dayCat === '같음' ? '같은 자리' : dayCat;
+    var yearLabel = yearCat === '없음' ? '무난' : yearCat === '같음' ? '같은 띠' : yearCat === '충' ? '상충' : yearCat;
+    var compAvg = (compA + compB) / 2;
+    var ohangLabel = compAvg >= 0.5 ? '서로 보완' : (compA >= 0.34 || compB >= 0.34) ? '한쪽 보완' : '비슷';
+    var metrics = [
+      { key: 'stem', label: '일간', value: stemLabel },
+      { key: 'day', label: '일지', value: dayLabel },
+      { key: 'year', label: '띠', value: yearLabel },
+      { key: 'ohang', label: '오행', value: ohangLabel }
+    ];
+
+    return {
+      ok: true,
+      score: score, keyword: keyword,
+      personA: ghPerson(a, nameA, inpA),
+      personB: ghPerson(b, nameB, inpB),
+      metrics: metrics,
+      relation: { stem: stemCat, day: dayCat, year: yearCat, fillA: fillA, fillB: fillB, gapA: ELEM_NAMES[mA], gapB: ELEM_NAMES[mB] },
+      sections: sections,
+      fullText: fullText,
+      textLength: fullText.length,
+      textLengthNoSpace: fullText.replace(/\s/g, '').length
+    };
+  }
+
   return {
     ELEM_NAMES: ELEM_NAMES,
     ELEM_HANJA: ELEM_HANJA,
@@ -568,6 +789,9 @@
     tenGod: tenGod,
     branchRelation: branchRelation,
     calcPillars: calcPillars,
-    analyze: analyze
+    analyze: analyze,
+    ghStemPair: ghStemPair,
+    ghBranchPair: ghBranchPair,
+    analyzeGunghap: analyzeGunghap
   };
 });

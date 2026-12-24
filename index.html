@@ -433,6 +433,52 @@ main{padding-bottom:6px}
   opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- 모드 탭 (내 사주 / 둘이 궁합) ---------- */
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 18px 0;padding:4px;border-radius:16px;background:#efe7d4;border:1px solid rgba(176,141,87,.28);box-shadow:inset 0 1px 3px rgba(46,38,33,.06)}
+.mode-tabs.hidden{display:none}
+.mode-tab{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border:0;border-radius:12px;background:transparent;cursor:pointer;color:var(--ink-soft);font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:-.01em;transition:.18s}
+.mode-tab.active{background:linear-gradient(135deg,#1d2b50 0%,#0f162b 100%);color:var(--gold);box-shadow:0 6px 16px rgba(15,22,43,.24)}
+.mode-tab .mt-emoji{font-size:15px}
+
+/* ---------- 둘이 궁합 ---------- */
+.gh-pair-form{display:flex;flex-direction:column;gap:12px;margin-top:15px}
+.gh-person-card{position:relative;padding:13px 13px 3px;border-radius:22px;background:var(--paper);border:1.5px solid rgba(176,141,87,.3);box-shadow:0 14px 32px rgba(46,38,33,.09)}
+.gh-person-head{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.gh-person-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:linear-gradient(115deg,#1a2749 0%,#0f162b 100%);color:var(--gold);font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.06em}
+.gh-person-badge--b{background:linear-gradient(115deg,#7a2d33 0%,#5c1f25 100%);color:#fff3da}
+.gh-person-sub{font-family:var(--sans);font-size:11px;color:var(--muted)}
+.gh-person-card .field{margin-bottom:12px}
+.gh-form-actions{margin-top:16px}
+
+.gh-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gh-pcard{padding:10px 10px 9px;border-radius:15px;background:#fbf6ea;border:1px solid rgba(176,141,87,.26);min-width:0}
+.gh-pcard-role{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--gold-deep)}
+.gh-pcard-name{margin:3px 0 5px;font-family:var(--serif);font-weight:800;font-size:15.5px;line-height:1.3;color:var(--ink);word-break:break-all}
+.gh-pcard-day{display:inline-block;padding:3px 8px;border-radius:999px;background:#fff6e2;border:1px dashed rgba(176,141,87,.5);font-family:var(--serif);font-weight:800;font-size:12.5px;color:var(--burgundy)}
+.gh-pcard-meta{margin:6px 0 0;font-family:var(--sans);font-size:10.5px;line-height:1.5;color:var(--muted)}
+.gh-pcard-el{margin:4px 0 0;font-family:var(--sans);font-size:10.5px;font-weight:600;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+
+.gh-score{margin-top:13px;padding:14px 13px 13px;border-radius:18px;color:var(--ivory);background:radial-gradient(120% 130% at 12% -10%,#2a3c73 0%,#182444 48%,#0f162b 100%);box-shadow:0 12px 26px rgba(15,22,43,.22)}
+.gh-score-top{display:flex;align-items:center;gap:12px}
+.gh-score-num{font-family:var(--serif);font-weight:800;font-size:46px;line-height:1;color:var(--gold);letter-spacing:-.02em;white-space:nowrap}
+.gh-score-num small{font-family:var(--serif);font-size:17px;font-weight:700;margin-left:2px;color:rgba(226,190,118,.9)}
+.gh-score-side{min-width:0}
+.gh-score-key{display:inline-block;margin:0 0 5px;padding:3px 9px;border-radius:999px;background:rgba(226,190,118,.18);border:1px solid rgba(226,190,118,.45);font-family:var(--sans);font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.gh-score-desc{margin:0;font-family:var(--sans);font-size:11px;line-height:1.55;color:rgba(247,242,230,.72)}
+.gh-meter{margin-top:11px;height:7px;border-radius:999px;background:rgba(247,242,230,.14);overflow:hidden}
+.gh-meter-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#c9a45c,#f3dda6)}
+.gh-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.gh-metric{padding:7px 4px 6px;border-radius:11px;text-align:center;background:rgba(255,253,248,.07);border:1px solid rgba(226,190,118,.22)}
+.gh-metric span{display:block;font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.08em;color:rgba(247,242,230,.58)}
+.gh-metric b{display:block;margin-top:2px;font-family:var(--serif);font-size:12.5px;font-weight:800;color:#f6efe0;white-space:nowrap}
+.gh-metric.is-good{border-color:rgba(226,190,118,.55)}
+.gh-metric.is-good b{color:var(--gold)}
+.gh-metric.is-bad b{color:#f2b4a8}
+
+.gh-conv .conv-title{font-size:17px}
+.gh-benefit{margin:10px 0 0;padding:9px 11px;border-radius:11px;background:rgba(226,190,118,.12);font-family:var(--sans);font-size:11.5px;font-weight:700;line-height:1.55;color:#f6efe0;text-align:center}
+.gh-benefit b{color:var(--gold)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
@@ -477,6 +523,12 @@ main{padding-bottom:6px}
   </header>
 
   <main>
+    <!-- ================= 모드 탭: 내 사주 / 둘이 궁합 ================= -->
+    <nav class="mode-tabs" id="modeTabs" role="tablist" aria-label="서비스 선택">
+      <button type="button" class="mode-tab active" id="tabSaju" role="tab" aria-selected="true" data-mode="saju"><span class="mt-emoji" aria-hidden="true">🔮</span> 내 사주</button>
+      <button type="button" class="mode-tab" id="tabGunghap" role="tab" aria-selected="false" data-mode="gunghap"><span class="mt-emoji" aria-hidden="true">💕</span> 둘이 궁합</button>
+    </nav>
+
     <!-- ================= 상품 선택 ================= -->
     <section class="section" id="products" aria-labelledby="productsTitle">
       <p class="sec-kicker">01 · 라인업</p>
@@ -487,6 +539,123 @@ main{padding-bottom:6px}
         <span aria-hidden="true">📖</span> 실제 전체 풀이 예시 보기 (A형 · 2027 정미년)
       </button>
       <p class="sample-note">2,900원 유료 상품과 같은 구성의 샘플이에요 · 고정된 예시 데이터</p>
+    </section>
+
+    <!-- ================= 둘이 궁합 (무료 미니 궁합 0초 결과) ================= -->
+    <section class="section hidden" id="gunghap" aria-labelledby="gunghapTitle">
+      <p class="sec-kicker">01 · 둘이 궁합</p>
+      <h2 class="sec-title" id="gunghapTitle">두 사람의 사주, 얼마나 잘 맞을까요?</h2>
+      <p class="sec-lead">두 사람의 생년월일만 고르면 <b>0초 만에 무료 미니 궁합</b>이 떠요. 만세력으로 일간·일지·띠·오행을 견줘 봐요.</p>
+
+      <form id="gunghapForm" novalidate autocomplete="off">
+        <div class="gh-pair-form">
+
+          <div class="gh-person-card">
+            <div class="gh-person-head"><span class="gh-person-badge"><span aria-hidden="true">👤</span> 나</span><span class="gh-person-sub">첫 번째 사람</span></div>
+
+            <div class="field">
+              <label class="lbl" for="n1">호칭 · 닉네임</label>
+              <input class="input" id="n1" name="n1" type="text" maxlength="12" placeholder="예: 하늘 (닉네임도 좋아요)" enterkeyhint="next">
+              <p class="err" id="err-n1" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <span class="lbl" id="lbl-gender1">성별</span>
+              <div class="seg" id="segGender1" role="radiogroup" aria-labelledby="lbl-gender1">
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="여성">여성</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="남성">남성</button>
+              </div>
+              <p class="err" id="err-gender1" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <span class="lbl">생년월일</span>
+              <div class="date-row">
+                <div class="select-wrap"><select class="select" id="y1" aria-label="나의 태어난 년도"><option value="">년도</option></select></div>
+                <div class="select-wrap"><select class="select" id="m1" aria-label="나의 태어난 월"><option value="">월</option></select></div>
+                <div class="select-wrap"><select class="select" id="d1" aria-label="나의 태어난 일"><option value="">일</option></select></div>
+              </div>
+              <p class="err" id="err-birth1" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <span class="lbl" id="lbl-cal1">양력 · 음력</span>
+              <div class="seg" id="segCal1" role="radiogroup" aria-labelledby="lbl-cal1">
+                <button type="button" class="seg-btn active" role="radio" aria-checked="true" data-value="양력">양력</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="음력">음력</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="음력(윤달)">음력 윤달</button>
+              </div>
+              <p class="hint hint-gold hidden" id="leapHint1"></p>
+            </div>
+
+            <div class="field">
+              <label class="lbl" for="t1">태어난 시간</label>
+              <div class="select-wrap"><select class="select" id="t1"><option value="">시간대를 골라 주세요</option></select></div>
+              <p class="hint">시간을 모르면 ‘모름’을 골라 주세요. 시주를 뺀 세 기둥으로 계산해요.</p>
+              <p class="err" id="err-time1" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="gh-person-card">
+            <div class="gh-person-head"><span class="gh-person-badge gh-person-badge--b"><span aria-hidden="true">💞</span> 상대방</span><span class="gh-person-sub">두 번째 사람</span></div>
+
+            <div class="field">
+              <label class="lbl" for="n2">호칭 · 닉네임</label>
+              <input class="input" id="n2" name="n2" type="text" maxlength="12" placeholder="예: 별님 (상대방 호칭)" enterkeyhint="next">
+              <p class="err" id="err-n2" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <span class="lbl" id="lbl-gender2">성별</span>
+              <div class="seg" id="segGender2" role="radiogroup" aria-labelledby="lbl-gender2">
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="여성">여성</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="남성">남성</button>
+              </div>
+              <p class="err" id="err-gender2" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <span class="lbl">생년월일</span>
+              <div class="date-row">
+                <div class="select-wrap"><select class="select" id="y2" aria-label="상대방의 태어난 년도"><option value="">년도</option></select></div>
+                <div class="select-wrap"><select class="select" id="m2" aria-label="상대방의 태어난 월"><option value="">월</option></select></div>
+                <div class="select-wrap"><select class="select" id="d2" aria-label="상대방의 태어난 일"><option value="">일</option></select></div>
+              </div>
+              <p class="err" id="err-birth2" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <span class="lbl" id="lbl-cal2">양력 · 음력</span>
+              <div class="seg" id="segCal2" role="radiogroup" aria-labelledby="lbl-cal2">
+                <button type="button" class="seg-btn active" role="radio" aria-checked="true" data-value="양력">양력</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="음력">음력</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="음력(윤달)">음력 윤달</button>
+              </div>
+              <p class="hint hint-gold hidden" id="leapHint2"></p>
+            </div>
+
+            <div class="field">
+              <label class="lbl" for="t2">태어난 시간</label>
+              <div class="select-wrap"><select class="select" id="t2"><option value="">시간대를 골라 주세요</option></select></div>
+              <p class="hint">시간을 모르면 ‘모름’을 골라 주세요. 시주를 뺀 세 기둥으로 계산해요.</p>
+              <p class="err" id="err-time2" role="alert"></p>
+            </div>
+          </div>
+        </div>
+
+        <label class="agree" for="agreeG">
+          <input type="checkbox" id="agreeG">
+          <span class="agree-box" aria-hidden="true"></span>
+          <span class="agree-text"><b>[필수]</b> 만 14세 이상이며, 상대방의 동의를 받고 입력했어요. 전통 명리학 기반의 재미·참고용 궁합 풀이와 개인정보 5일 내 파기 안내를 확인했어요.</span>
+        </label>
+        <p class="err" id="err-gagree" role="alert"></p>
+
+        <button class="submit" type="submit" id="ghSubmitBtn"><span aria-hidden="true">💕</span> 무료 미니 궁합 바로 보기 <span aria-hidden="true">→</span></button>
+        <p class="submit-note">입력한 정보는 이 브라우저에서만 계산돼요 · 결과 카드가 바로 아래에 떠요.</p>
+      </form>
+
+      <!-- 무료 미니 궁합 결과 카드 (0초 즉시 · 서버비 0원) -->
+      <div class="result hidden" id="gunghapResult" aria-live="polite"></div>
     </section>
 
     <!-- ================= 간편 신청서 ================= -->
@@ -1180,10 +1349,28 @@ main{padding-bottom:6px}
     return base + '?' + q.join('&');
   }
 
+  function readGhSharePerson(p, suffix) {
+    var y = parseInt(p.get('y' + suffix), 10), m = parseInt(p.get('m' + suffix), 10), d = parseInt(p.get('d' + suffix), 10);
+    if (!y || !m || !d || y < 1935 || y > 2012) return null;
+    var name = (p.get('n' + suffix) || '').slice(0, 12);
+    var g = p.get('g' + suffix) === 'm' ? '남성' : '여성';
+    var calRaw = p.get('cal' + suffix);
+    var cal = calRaw === 'l' ? '음력' : calRaw === 'lp' ? '음력(윤달)' : '양력';
+    var hRaw = p.get('h' + suffix);
+    var hour = (hRaw === null || hRaw === 'x' || hRaw === '') ? null : parseInt(hRaw, 10);
+    if (hour !== null && (isNaN(hour) || hour < 0 || hour > 11)) hour = null;
+    return { name: name, gender: g, cal: cal, y: y, m: m, d: d, hour: hour };
+  }
+
   function readShareParams() {
     var p;
     try { p = new URLSearchParams(location.search); } catch (e) { return null; }
     if (p.get('r') !== '1') return null;
+    if (p.get('mode') === 'gunghap') {
+      var ga = readGhSharePerson(p, '1'), gb = readGhSharePerson(p, '2');
+      if (!ga || !gb) return null;
+      return { mode: 'gunghap', a: ga, b: gb };
+    }
     var y = parseInt(p.get('y'), 10), m = parseInt(p.get('m'), 10), d = parseInt(p.get('d'), 10);
     if (!y || !m || !d || y < 1935 || y > 2012) return null;
     var name = (p.get('n') || '').slice(0, 12);
@@ -1193,7 +1380,7 @@ main{padding-bottom:6px}
     var hRaw = p.get('h');
     var hour = (hRaw === null || hRaw === 'x' || hRaw === '') ? null : parseInt(hRaw, 10);
     if (hour !== null && (isNaN(hour) || hour < 0 || hour > 11)) hour = null;
-    return { name: name, gender: g, cal: cal, y: y, m: m, d: d, hour: hour };
+    return { mode: 'saju', name: name, gender: g, cal: cal, y: y, m: m, d: d, hour: hour };
   }
 
   function applyInputsToForm(inp) {
@@ -1285,6 +1472,395 @@ main{padding-bottom:6px}
     }
     return ok;
   }
+
+  /* ================================================================
+     둘이 궁합 — 입력 · 검증 · 무료 결과 · B2 전환
+     ================================================================ */
+  var modeTabs = $('modeTabs');
+  var gunghapSec = $('gunghap');
+  var gunghapForm = $('gunghapForm');
+  var gunghapResultEl = $('gunghapResult');
+  var mode = 'saju';
+  var gState = { a: { gender: '', cal: '양력' }, b: { gender: '', cal: '양력' } };
+  var lastGunghap = null;
+  var gh = {
+    a: { n: $('n1'), y: $('y1'), m: $('m1'), d: $('d1'), t: $('t1'), segG: $('segGender1'), segC: $('segCal1'), leap: $('leapHint1') },
+    b: { n: $('n2'), y: $('y2'), m: $('m2'), d: $('d2'), t: $('t2'), segG: $('segGender2'), segC: $('segCal2'), leap: $('leapHint2') }
+  };
+
+  function setMode(m) {
+    mode = (m === 'gunghap') ? 'gunghap' : 'saju';
+    $('tabSaju').classList.toggle('active', mode === 'saju');
+    $('tabGunghap').classList.toggle('active', mode === 'gunghap');
+    $('tabSaju').setAttribute('aria-selected', mode === 'saju' ? 'true' : 'false');
+    $('tabGunghap').setAttribute('aria-selected', mode === 'gunghap' ? 'true' : 'false');
+    productsSec.classList.toggle('hidden', mode !== 'saju');
+    applySec.classList.toggle('hidden', mode !== 'saju');
+    gunghapSec.classList.toggle('hidden', mode !== 'gunghap');
+  }
+
+  modeTabs.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.mode-tab') : null;
+    if (!btn) return;
+    var m = btn.getAttribute('data-mode');
+    setMode(m);
+    var target = (m === 'gunghap') ? gunghapSec : productsSec;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function ghIdx(k) { return k === 'a' ? '1' : '2'; }
+
+  (function initGunghapSelects() {
+    ['a', 'b'].forEach(function (k) {
+      var p = gh[k];
+      var yHtml = '<option value="">년도</option>';
+      for (var y = 2012; y >= 1935; y--) yHtml += '<option value="' + y + '">' + y + '년</option>';
+      p.y.innerHTML = yHtml;
+      var mHtml = '<option value="">월</option>';
+      for (var m = 1; m <= 12; m++) mHtml += '<option value="' + m + '">' + m + '월</option>';
+      p.m.innerHTML = mHtml;
+      var tHtml = '<option value="">시간대를 골라 주세요</option>';
+      E.HOUR_OPTIONS.forEach(function (o) { tHtml += '<option value="' + o.label + ' (' + o.range + ')">' + o.label + ' (' + o.range + ')</option>'; });
+      tHtml += '<option value="모름">모름 (시간 없이 세 기둥으로)</option>';
+      p.t.innerHTML = tHtml;
+      fillGhDays(k);
+    });
+  })();
+
+  function fillGhDays(k) {
+    var p = gh[k], st = gState[k];
+    var y = parseInt(p.y.value, 10), m = parseInt(p.m.value, 10);
+    var max = 31;
+    if (st.cal === '음력' || st.cal === '음력(윤달)') max = 30;
+    else if (y && m) max = new Date(y, m, 0).getDate();
+    else if (m) max = new Date(2024, m, 0).getDate();
+    var keep = p.d.value;
+    var html = '<option value="">일</option>';
+    for (var d = 1; d <= max; d++) html += '<option value="' + d + '">' + d + '일</option>';
+    p.d.innerHTML = html;
+    if (keep && parseInt(keep, 10) <= max) p.d.value = keep;
+    updateGhCalHint(k);
+  }
+
+  function updateGhCalHint(k) {
+    var p = gh[k], st = gState[k];
+    if (st.cal !== '음력(윤달)') { p.leap.classList.add('hidden'); p.leap.textContent = ''; return; }
+    var y = parseInt(p.y.value, 10);
+    p.leap.classList.remove('hidden');
+    if (!y) { p.leap.textContent = '윤달이 있는 해와 월을 골라 주세요.'; return; }
+    var lm = E.leapMonth(y);
+    p.leap.textContent = lm ? (y + '년 윤달은 윤' + lm + '월이에요.') : (y + '년은 윤달이 없어요.');
+  }
+
+  ['a', 'b'].forEach(function (k) {
+    var p = gh[k], st = gState[k];
+    var ix = ghIdx(k);
+    p.y.addEventListener('change', function () { fillGhDays(k); clearGhError('birth' + ix); });
+    p.m.addEventListener('change', function () { fillGhDays(k); clearGhError('birth' + ix); });
+    p.d.addEventListener('change', function () { clearGhError('birth' + ix); });
+    p.t.addEventListener('change', function () { clearGhError('time' + ix); });
+    p.n.addEventListener('input', function () { clearGhError('n' + ix); });
+    p.segG.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.seg-btn') : null;
+      if (!btn) return;
+      setSeg(p.segG, btn.getAttribute('data-value'));
+      st.gender = btn.getAttribute('data-value');
+      p.segG.classList.remove('invalid');
+      clearGhError('gender' + ix);
+    });
+    p.segC.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.seg-btn') : null;
+      if (!btn) return;
+      setSeg(p.segC, btn.getAttribute('data-value'));
+      st.cal = btn.getAttribute('data-value');
+      fillGhDays(k);
+    });
+  });
+
+  $('agreeG').addEventListener('change', function () { if ($('agreeG').checked) hideErr('err-gagree'); });
+
+  function clearGhError(key) {
+    hideErr('err-' + key);
+    var last = key.slice(-1);
+    if (last !== '1' && last !== '2') return;
+    var p = gh[last === '2' ? 'b' : 'a'];
+    if (key.indexOf('n') === 0) mark(p.n, false);
+    if (key.indexOf('birth') === 0) { mark(p.y, false); mark(p.m, false); mark(p.d, false); }
+    if (key.indexOf('time') === 0) mark(p.t, false);
+    if (key.indexOf('gender') === 0) p.segG.classList.remove('invalid');
+  }
+
+  function getGhInputs(k) {
+    var p = gh[k], st = gState[k];
+    return {
+      name: p.n.value.trim(),
+      gender: st.gender,
+      cal: st.cal === '양력' ? 'solar' : st.cal === '음력' ? 'lunar' : 'lunarLeap',
+      y: parseInt(p.y.value, 10) || 0,
+      m: parseInt(p.m.value, 10) || 0,
+      d: parseInt(p.d.value, 10) || 0,
+      hour: timeToHour(p.t.value)
+    };
+  }
+
+  function validateGhPerson(k) {
+    var p = gh[k], st = gState[k], ok = true, firstBad = null;
+    var ix = ghIdx(k);
+    if (!p.n.value.trim()) {
+      showErr('n' + ix, '호칭을 적어 주세요. 닉네임도 좋아요.');
+      mark(p.n, true); ok = false; firstBad = p.n;
+    }
+    if (!st.gender) {
+      showErr('gender' + ix, '성별을 선택해 주세요.');
+      p.segG.classList.add('invalid'); ok = false; firstBad = firstBad || p.segG;
+    }
+    var y = parseInt(p.y.value, 10), m = parseInt(p.m.value, 10), d = parseInt(p.d.value, 10);
+    if (!y || !m || !d) {
+      showErr('birth' + ix, '생년월일을 모두 골라 주세요.');
+      mark(p.y, true); mark(p.m, true); mark(p.d, true); ok = false; firstBad = firstBad || p.y;
+    } else {
+      var solarEq = null, dateMsg = '';
+      if (st.cal === '양력') {
+        if (!E.isValidSolar(y, m, d)) dateMsg = '날짜를 다시 확인해 주세요.';
+        else solarEq = { y: y, m: m, d: d };
+      } else {
+        var isLeap = st.cal === '음력(윤달)';
+        if (isLeap && E.leapMonth(y) !== m) {
+          var lm = E.leapMonth(y);
+          dateMsg = y + '년은 윤' + m + '월이 없어요. ' + (lm ? '윤' + lm + '월로 골라 주세요.' : '윤달이 없는 해예요.');
+        } else if (d > E.monthDays(y, m, isLeap)) {
+          dateMsg = y + '년 음력 ' + m + '월은 ' + E.monthDays(y, m, isLeap) + '일까지예요.';
+        } else {
+          solarEq = E.lunarToSolar(y, m, d, isLeap);
+          if (!solarEq) dateMsg = '음력 변환 범위(1930~2050년)를 벗어났어요.';
+        }
+      }
+      if (dateMsg) {
+        showErr('birth' + ix, dateMsg);
+        mark(p.y, true); mark(p.m, true); mark(p.d, true); ok = false; firstBad = firstBad || p.y;
+      } else if (solarEq) {
+        var now = new Date();
+        var adult = new Date(now.getFullYear() - 14, now.getMonth(), now.getDate());
+        if (new Date(solarEq.y, solarEq.m - 1, solarEq.d) > adult) {
+          showErr('birth' + ix, '만 14세 이상만 이용할 수 있어요.');
+          mark(p.y, true); mark(p.m, true); mark(p.d, true); ok = false; firstBad = firstBad || p.y;
+        }
+      }
+    }
+    if (!p.t.value) {
+      showErr('time' + ix, '태어난 시간을 골라 주세요. 모르면 ‘모름’을 선택하세요.');
+      mark(p.t, true); ok = false; firstBad = firstBad || p.t;
+    }
+    return { ok: ok, firstBad: firstBad };
+  }
+
+  function validateGunghap() {
+    var ra = validateGhPerson('a'), rb = validateGhPerson('b');
+    var ok = ra.ok && rb.ok, firstBad = ra.firstBad || rb.firstBad;
+    if (!$('agreeG').checked) {
+      showErr('gagree', '확인 체크를 눌러 주세요.');
+      ok = false; firstBad = firstBad || $('agreeG');
+    }
+    if (!ok && firstBad && firstBad.scrollIntoView) firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return ok;
+  }
+
+  function ghCalShort(cal) { return cal === 'lunar' ? 'l' : cal === 'lunarLeap' ? 'lp' : 's'; }
+  function ghCalLabel(short) { return short === 'l' ? '음력' : short === 'lp' ? '음력(윤달)' : '양력'; }
+
+  // 궁합 결과 링크 (?mode=gunghap&n1=..&g1=f&cal1=s&y1=&m1=&d1=&h1=x&n2=..&g2=m&cal2=s&y2=&m2=&d2=&h2=x&r=1)
+  function buildGunghapShareUrl(ia, ib) {
+    var base = location.href.split('#')[0].split('?')[0];
+    var q = [
+      'mode=gunghap',
+      'n1=' + encodeURIComponent(ia.name || ''),
+      'g1=' + (ia.gender === '남성' ? 'm' : 'f'),
+      'cal1=' + ghCalShort(ia.cal), 'y1=' + ia.y, 'm1=' + ia.m, 'd1=' + ia.d,
+      'h1=' + (ia.hour === null || ia.hour === undefined ? 'x' : ia.hour),
+      'n2=' + encodeURIComponent(ib.name || ''),
+      'g2=' + (ib.gender === '남성' ? 'm' : 'f'),
+      'cal2=' + ghCalShort(ib.cal), 'y2=' + ib.y, 'm2=' + ib.m, 'd2=' + ib.d,
+      'h2=' + (ib.hour === null || ib.hour === undefined ? 'x' : ib.hour),
+      'r=1'
+    ];
+    return base + '?' + q.join('&');
+  }
+
+  function applyGhInputsToForm(ia, ib) {
+    [['a', ia], ['b', ib]].forEach(function (pair) {
+      var k = pair[0], inp = pair[1], p = gh[k], st = gState[k];
+      p.n.value = inp.name || '';
+      setSeg(p.segG, inp.gender); st.gender = inp.gender;
+      setSeg(p.segC, inp.cal); st.cal = inp.cal;
+      p.y.value = String(inp.y);
+      p.m.value = String(inp.m);
+      fillGhDays(k);
+      p.d.value = String(inp.d);
+      p.t.value = hourToTimeValue(inp.hour);
+      var ix = ghIdx(k);
+      clearGhError('n' + ix); clearGhError('gender' + ix); clearGhError('birth' + ix); clearGhError('time' + ix);
+    });
+  }
+
+  function showGhError(res) {
+    var k = (res && res.who === 'b') ? 'b' : 'a';
+    var p = gh[k];
+    var msg = '생년월일을 다시 확인해 주세요.';
+    if (res && res.error === 'NO_LEAP_MONTH') msg = '이 해에는 윤' + (parseInt(p.m.value, 10) || '') + '월이 없어요. 음력으로 다시 골라 주세요.';
+    if (res && res.error === 'INVALID_LUNAR') msg = '음력 ' + (parseInt(p.m.value, 10) || '') + '월은 ' + res.maxDay + '일까지예요.';
+    if (res && res.error === 'OUT_OF_LUNAR_TABLE') msg = '음력 변환은 1930~2050년 사이만 지원해요.';
+    showErr('birth' + ghIdx(k), msg);
+    mark(p.y, true); mark(p.m, true); mark(p.d, true);
+  }
+
+  function ghMetricCls(v) {
+    if (['천간합', '상생', '육합', '삼합', '서로 보완'].indexOf(v) >= 0) return ' is-good';
+    if (['편극', '충', '형', '원진', '상충'].indexOf(v) >= 0) return ' is-bad';
+    return '';
+  }
+
+  function renderGhConvBlock(r) {
+    var h = '<div class="conv gh-conv" id="ghConvBlock">';
+    h += '<p class="conv-kicker">유료 궁합 풀이</p>';
+    h += '<h4 class="conv-title">💕 재회·연애·궁합 · 5,900원</h4>';
+    h += '<p class="conv-sub">' + esc(r.personA.name) + ' × ' + esc(r.personB.name) + '의 끌림·부딪힘·가까워지는 때까지, 두 사람의 2027년 흐름을 더 깊게 풀어 드려요.</p>';
+    h += '<div class="pay-note">💳 신용카드 · 카카오페이 · 네이버페이 · 토스페이 링크결제 (오픈 준비 중)</div>';
+    h += '<p class="gh-benefit"><b>결제 완료 즉시 웹에서 전체 궁합 리포트 열람 + 카톡으로 다시 보기 링크 발송</b></p>';
+    h += '<button type="button" class="cta cta--conv" id="ghB2Btn"><span class="cta-2l">💕 B2 재회·연애·궁합 · 5,900원<br>전체 궁합 풀이 이어 보기 <span class="cta-arrow" aria-hidden="true">→</span></span></button>';
+    h += '<p class="conv-desc">버튼을 누르면 신청서에 <b>B2 · 재회·연애·궁합(5,900원)</b>이 선택되고 입력 화면으로 이동해요. 상대방 생년월일과 고민 한 줄을 적어 신청서를 완성해 주세요.</p>';
+    h += '</div>';
+    return h;
+  }
+
+  function renderGunghapResult(r, opts) {
+    opts = opts || {};
+    var h = '';
+    h += '<div class="result-head">';
+    if (opts.fromShare) h += '<span class="result-shared">🔗 공유 링크로 불러온 결과예요</span>';
+    h += '  <p class="result-kicker">✦ 무료 미니 궁합<span>만세력 계산 결과</span></p>';
+    h += '  <h3 class="result-title" id="gunghapResultTitle">' + esc(r.personA.name) + ' × ' + esc(r.personB.name) + '의 궁합 요약</h3>';
+    h += '  <p class="result-date">' + esc(r.personA.dateLine) + ' · ' + esc(r.personB.dateLine) + '</p>';
+    h += '</div>';
+    h += '<div class="result-body">';
+    h += '<div class="gh-pair">';
+    [{ p: r.personA, role: '👤 나' }, { p: r.personB, role: '💞 상대방' }].forEach(function (x) {
+      var pp = x.p;
+      h += '<div class="gh-pcard">';
+      h += '  <span class="gh-pcard-role">' + x.role + '</span>';
+      h += '  <p class="gh-pcard-name">' + esc(pp.name) + '</p>';
+      h += '  <span class="gh-pcard-day">' + esc(pp.dayPillar) + '</span>';
+      h += '  <p class="gh-pcard-meta">' + esc(pp.animal) + ' · 일간 ' + esc(pp.dayEl) + '</p>';
+      h += '  <p class="gh-pcard-el">오행 ' + E.ELEM_NAMES.map(function (n, i) { return n + pp.counts[i]; }).join(' ') + '</p>';
+      h += '</div>';
+    });
+    h += '</div>';
+    h += '<div class="gh-score">';
+    h += '  <div class="gh-score-top">';
+    h += '    <div class="gh-score-num">' + r.score + '<small>점</small></div>';
+    h += '    <div class="gh-score-side"><span class="gh-score-key">💕 ' + esc(r.keyword) + '</span>'
+       + '<p class="gh-score-desc">일간 ' + esc(r.metrics[0].value) + ' · 일지 ' + esc(r.metrics[1].value) + ' · 띠 ' + esc(r.metrics[2].value) + ' · 오행 ' + esc(r.metrics[3].value) + '</p></div>';
+    h += '  </div>';
+    h += '  <div class="gh-meter" aria-hidden="true"><span class="gh-meter-fill" style="width:' + r.score + '%"></span></div>';
+    h += '  <div class="gh-metrics">';
+    r.metrics.forEach(function (m) {
+      h += '<div class="gh-metric' + ghMetricCls(m.value) + '"><span>' + esc(m.label) + '</span><b>' + esc(m.value) + '</b></div>';
+    });
+    h += '  </div>';
+    h += '</div>';
+    h += '<div class="mini-secs">';
+    r.sections.forEach(function (s) {
+      h += '<div class="mini-sec"><h4><span class="mini-no">' + s.no + '</span>' + esc(s.title) + '</h4><p>' + esc(s.text) + '</p></div>';
+    });
+    h += '</div>';
+    h += '<p class="result-note">전통 명리학을 바탕으로 한 재미·참고용 궁합이에요. 절기 경계일은 시진 중심 시각 기준으로 계산했어요.</p>';
+    h += '<div class="share-row">';
+    h += '  <button type="button" class="share-btn share-btn--gold" id="kakaoGunghapLink"><span aria-hidden="true">💬</span> 카톡으로 궁합 결과 링크 받아두기</button>';
+    h += '  <button type="button" class="share-btn" id="copyGunghapLink"><span aria-hidden="true">🔗</span> 궁합 결과 링크 복사하기</button>';
+    h += '  <p class="share-hint">링크를 열면 두 사람의 입력값이 그대로 복원되고 이 결과 카드가 바로 열려요.</p>';
+    h += '</div>';
+    h += renderGhConvBlock(r);
+    h += '</div>';
+    gunghapResultEl.innerHTML = h;
+  }
+
+  function runFreeGunghap(opts) {
+    opts = opts || {};
+    var ia = getGhInputs('a'), ib = getGhInputs('b');
+    var res = E.analyzeGunghap(
+      { name: ia.name || '나', gender: ia.gender, cal: ia.cal, y: ia.y, m: ia.m, d: ia.d, hour: ia.hour },
+      { name: ib.name || '상대', gender: ib.gender, cal: ib.cal, y: ib.y, m: ib.m, d: ib.d, hour: ib.hour }
+    );
+    if (!res.ok) { showGhError(res); return null; }
+    lastGunghap = res;
+    renderGunghapResult(res, opts);
+    gunghapResultEl.classList.remove('hidden');
+    void gunghapResultEl.offsetWidth; // reflow → 페이드인
+    gunghapResultEl.classList.add('show');
+    gunghapResultEl.scrollIntoView({ behavior: opts.fromShare ? 'auto' : 'smooth', block: 'start' });
+    try { history.replaceState(null, '', buildGunghapShareUrl(ia, ib)); } catch (e) {}
+    return res;
+  }
+
+  /* 결과 타임라인: 무료 궁합 계산 시간(ms) 측정용 */
+  function timeFreeGunghap() {
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var res = runFreeGunghap();
+    var t1 = (window.performance && performance.now) ? performance.now() : Date.now();
+    return { ok: !!res, ms: Math.round((t1 - t0) * 10) / 10 };
+  }
+
+  function currentGunghapShareUrl() {
+    return buildGunghapShareUrl(getGhInputs('a'), getGhInputs('b'));
+  }
+
+  function gunghapMessage(r, url) {
+    var L = [];
+    L.push('🌙 [팔자봄 무료 미니 궁합]');
+    L.push(r.personA.name + ' × ' + r.personB.name + ' 궁합 요약');
+    L.push('· 궁합: ' + r.score + '점 · ' + r.keyword);
+    L.push('· ' + r.personA.name + ': ' + r.personA.dayPillar + ' · ' + r.personA.animal);
+    L.push('· ' + r.personB.name + ': ' + r.personB.dayPillar + ' · ' + r.personB.animal);
+    L.push('· 잘 맞는 포인트: ' + r.sections[1].text);
+    L.push('결과 보기 → ' + url);
+    return L.join('\n');
+  }
+
+  function onGunghapToB2() {
+    var ia = getGhInputs('a');
+    selectLine('l5900', 'B2');
+    setMode('saju');
+    applyInputsToForm({
+      name: ia.name || '',
+      gender: ia.gender || '',
+      cal: ghCalLabel(ghCalShort(ia.cal)),
+      y: ia.y, m: ia.m, d: ia.d, hour: ia.hour
+    });
+    applySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast('B2 · 재회·연애·궁합(5,900원)을 선택했어요. 고민 한 줄에 상대방 생년월일을 함께 적어 주세요.');
+  }
+
+  gunghapForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validateGunghap()) return;
+    var res = runFreeGunghap();
+    if (res) toast(res.personA.name + ' × ' + res.personB.name + ' 무료 미니 궁합이 나왔어요 ✦');
+  });
+
+  gunghapResultEl.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    if (e.target.closest('#copyGunghapLink')) {
+      copyText(currentGunghapShareUrl()).then(function (ok) {
+        toast(ok ? '궁합 결과 링크를 복사했어요 🔗' : '복사가 막혔어요. 주소창의 링크를 복사해 주세요.');
+      });
+      return;
+    }
+    if (e.target.closest('#kakaoGunghapLink')) {
+      if (!lastGunghap) return;
+      openKakaoWithMessage(gunghapMessage(lastGunghap, currentGunghapShareUrl()));
+      return;
+    }
+    if (e.target.closest('#ghB2Btn')) { onGunghapToB2(); return; }
+  });
 
   /* ================================================================
      무료 미니 사주 (0초 즉시 · 만세력 계산)
@@ -1513,6 +2089,8 @@ main{padding-bottom:6px}
     openKakaoWithMessage(lastPayload.message);
     productsSec.classList.add('hidden');
     applySec.classList.add('hidden');
+    gunghapSec.classList.add('hidden');
+    modeTabs.classList.add('hidden');
     doneSec.classList.remove('hidden');
     doneSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -1624,6 +2202,8 @@ main{padding-bottom:6px}
     sendToEndpoint(lastPayload);
     applySec.classList.add('hidden');
     productsSec.classList.add('hidden');
+    gunghapSec.classList.add('hidden');
+    modeTabs.classList.add('hidden');
     doneSec.classList.remove('hidden');
     doneSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -1854,6 +2434,8 @@ main{padding-bottom:6px}
 
     productsSec.classList.add('hidden');
     applySec.classList.add('hidden');
+    gunghapSec.classList.add('hidden');
+    modeTabs.classList.add('hidden');
     doneSec.classList.add('hidden');
     paidReportSec.classList.remove('hidden');
     paidReportSec.scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -1914,6 +2496,7 @@ main{padding-bottom:6px}
   $('sampleToFree').addEventListener('click', function () {
     closeSample();
     selectLine('free');
+    setMode('saju');
     applySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   document.addEventListener('keydown', function (e) {
@@ -2001,8 +2584,8 @@ main{padding-bottom:6px}
 
   $('btnEdit').addEventListener('click', function () {
     doneSec.classList.add('hidden');
-    productsSec.classList.remove('hidden');
-    applySec.classList.remove('hidden');
+    modeTabs.classList.remove('hidden');
+    setMode('saju');
     applySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
@@ -2012,19 +2595,26 @@ main{padding-bottom:6px}
 
   $('heroCta').addEventListener('click', function () {
     selectLine('free');
+    setMode('saju');
     applySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   /* ---- 테스트용 훅 (외부에서 상태·계산을 검증할 때 사용) ---- */
   window.__paljabom = {
     getState: function () {
-      return { state: state, convChoice: convChoice, payload: lastPayload && lastPayload.data, message: lastPayload && lastPayload.message };
+      return { state: state, mode: mode, convChoice: convChoice, payload: lastPayload && lastPayload.data, message: lastPayload && lastPayload.message };
     },
     getLastFree: function () { return lastFree; },
+    getLastGunghap: function () { return lastGunghap; },
     analyze: function (inp) { return E.analyze(inp); },
+    analyzeGunghap: function (a, b) { return E.analyzeGunghap(a, b); },
     engine: E,
     timeFreeSaju: timeFreeSaju,
+    timeFreeGunghap: timeFreeGunghap,
+    setMode: setMode,
+    getMode: function () { return mode; },
     buildShareUrl: function () { return currentShareUrl(); },
+    buildGunghapShareUrl: function () { return currentGunghapShareUrl(); },
     requestPayAppCheckout: requestPayAppCheckout,
     loadPaidReportIfTokenPresent: loadPaidReportIfTokenPresent,
     renderPaidReportShell: renderPaidReportShell,
@@ -2038,12 +2628,20 @@ main{padding-bottom:6px}
   updateSelection();
   $('concernCount').textContent = '0 / 80';
 
+  setMode('saju');
+
   // 1) ?order=&token= 이 있으면 서버 검증 리포트 화면을 먼저 처리
-  // 2) 없고 ?r=1 공유 링크면 입력값 복원 후 무료 미니 사주 결과를 바로 펼침
+  // 2) 없고 ?r=1 공유 링크면 입력값 복원 후 무료 결과를 바로 펼침 (mode=gunghap 이면 궁합)
   loadPaidReportIfTokenPresent().then(function (isPaidFlow) {
     if (isPaidFlow) return;
     var inp = readShareParams();
-    if (inp) {
+    if (!inp) return;
+    if (inp.mode === 'gunghap') {
+      setMode('gunghap');
+      applyGhInputsToForm(inp.a, inp.b);
+      runFreeGunghap({ fromShare: true });
+    } else {
+      setMode('saju');
       applyInputsToForm(inp);
       runFreeSaju({ fromShare: true });
     }
