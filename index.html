@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>팔자봄 · 2027 정미년 사주 리포트 신청서</title>
 <meta name="theme-color" content="#0f162b">
-<meta name="description" content="팔자봄 2027 정미년 사주 리포트 — 무료 미니 사주부터 2,900원 신년 핵심까지, 박스형 간편 신청서로 1분 만에 신청하세요.">
+<meta name="description" content="팔자봄 2027 정미년 사주 리포트 — 무료 미니 사주를 0초 만에 바로 보고, 2,900원부터 2027 정미년 풀이를 카드·간편결제 링크로 신청하세요.">
 <link rel="icon" type="image/png" href="assets/emblem.png">
 <style>
 /* ============================================================
-   팔자봄 2027 정미년 모바일 신청서
+   팔자봄 2027 정미년 모바일 신청서 (v2 · 무료 미니 사주 0초 결과)
    팔레트: 밤하늘 네이비 #0f162b · 한지 아이보리 #f7f2e6 · 보름달 골드 #e2be76
    ============================================================ */
 @font-face{font-family:'Myeongjo';src:url('assets/fonts/myeongjo-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
@@ -219,17 +219,11 @@ main{padding-bottom:6px}
 .seg-btn.active{background:var(--navy);color:var(--gold);font-weight:700;box-shadow:0 3px 8px rgba(15,22,43,.26)}
 
 .hint{margin:6px 0 0;font-family:var(--sans);font-size:11.5px;line-height:1.55;color:var(--muted)}
+.hint.hint-gold{color:var(--gold-deep);font-weight:600}
 .err{display:none;margin:5px 0 0;font-family:var(--sans);font-size:11.5px;font-weight:600;line-height:1.5;color:#a83a3a}
 .err.show{display:block}
 .textarea-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .count{padding-top:6px;font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-
-.payer-row{display:flex;gap:7px}
-.payer-row .input{flex:1;min-width:0}
-.mini-btn{flex:none;height:48px;padding:0 12px;border-radius:12px;cursor:pointer;white-space:nowrap;
-  border:1.5px solid rgba(176,141,87,.5);background:#fffaf0;color:var(--burgundy);
-  font-family:var(--sans);font-size:12px;font-weight:700;transition:.15s}
-.mini-btn:active{background:#f7ecd2}
 
 .agree{display:flex;align-items:flex-start;gap:10px;margin:4px 0 0;cursor:pointer;user-select:none}
 .agree input{position:absolute;opacity:0;pointer-events:none}
@@ -251,6 +245,134 @@ main{padding-bottom:6px}
 .submit span{font-weight:400;font-size:15px}
 .submit-note{margin:10px 0 0;text-align:center;font-family:var(--sans);font-size:11.5px;color:var(--muted)}
 
+/* ---------- 무료 미니 사주 결과 카드 ---------- */
+.result{margin-top:16px;scroll-margin-top:10px;border-radius:24px;overflow:hidden;background:var(--paper);border:1.5px solid rgba(176,141,87,.34);box-shadow:0 18px 44px rgba(46,38,33,.14);opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.result.show{opacity:1;transform:none}
+.result-head{padding:16px 17px 14px;color:var(--ivory);background:radial-gradient(120% 130% at 12% -10%,#2a3c73 0%,#182444 48%,#0f162b 100%)}
+.result-kicker{margin:0 0 6px;font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+.result-kicker span{margin-left:6px;font-weight:600;color:rgba(247,242,230,.55);letter-spacing:.06em}
+.result-shared{display:inline-block;margin:0 0 7px;padding:3px 9px;border-radius:999px;background:rgba(226,190,118,.16);border:1px solid rgba(226,190,118,.4);font-family:var(--sans);font-size:10px;font-weight:700;color:var(--gold)}
+.result-title{margin:0 0 5px;font-family:var(--serif);font-weight:800;font-size:20px;line-height:1.35;color:#fcf8ec}
+.result-date{margin:0;font-family:var(--body);font-size:12px;line-height:1.55;color:rgba(247,242,230,.7)}
+.result-body{padding:15px 15px 17px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.pillar{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 3px 7px;border-radius:14px;background:#fbf6ea;border:1px solid rgba(176,141,87,.26)}
+.pillar-lbl{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.pillar-char{font-family:var(--serif);font-weight:800;font-size:25px;line-height:1.16}
+.pillar-el{margin-top:2px;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.pillar-q{color:#c3b7a4}
+.pillar--unknown{background:repeating-linear-gradient(135deg,#fbf6ea,#fbf6ea 6px,#f4ecda 6px,#f4ecda 12px)}
+.el-mok{color:#4d7b46}
+.el-hwa{color:#b8453c}
+.el-to{color:#a47a35}
+.el-geum{color:#6f7787}
+.el-su{color:#32507f}
+.result-tag{margin:11px 0 0;padding:9px 12px;border-radius:12px;text-align:center;font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.01em;color:var(--burgundy);background:linear-gradient(90deg,#fff6e2,#fffcf4);border:1px dashed rgba(176,141,87,.5)}
+.result-ohang{margin-top:13px;padding:11px 12px 10px;border-radius:14px;background:#fbf7ee;border:1px solid rgba(176,141,87,.2)}
+.oh-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-family:var(--sans);font-size:11px;font-weight:700;color:var(--ink-soft);letter-spacing:.04em}
+.oh-head .oh-sum{font-weight:600;color:var(--muted)}
+.ohang{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.oh-item{display:flex;flex-direction:column;align-items:center;gap:1px}
+.oh-name{font-family:var(--serif);font-weight:800;font-size:13px;line-height:1.2}
+.oh-count{font-family:var(--sans);font-size:11px;font-weight:700;color:var(--ink-soft);line-height:1.2}
+.oh-track{display:block;width:100%;height:5px;margin-top:4px;border-radius:999px;background:rgba(176,141,87,.16);overflow:hidden}
+.oh-fill{display:block;height:100%;border-radius:999px}
+.fill-mok{background:#6b9a63}.fill-hwa{background:#cc665c}.fill-to{background:#bd9550}.fill-geum{background:#8c93a3}.fill-su{background:#4b6ea3}
+.mini-secs{margin-top:6px}
+.mini-sec{padding:11px 2px 10px;border-bottom:1px dashed rgba(176,141,87,.3)}
+.mini-sec:last-child{border-bottom:0}
+.mini-sec h4{margin:0 0 4px;font-family:var(--sans);font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:.01em}
+.mini-no{display:inline-block;margin-right:5px;color:var(--gold-deep)}
+.mini-sec p{margin:0;font-family:var(--body);font-size:13px;line-height:1.68;color:var(--ink-soft);word-break:keep-all}
+.result-note{margin:11px 0 0;font-family:var(--sans);font-size:10.5px;line-height:1.6;color:var(--muted)}
+.share-row{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+.share-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;padding:6px 12px;border-radius:13px;cursor:pointer;
+  background:#fffdf8;border:1.5px solid rgba(176,141,87,.45);color:var(--ink-soft);font-family:var(--sans);font-size:13px;font-weight:700;transition:.15s}
+.share-btn:active{background:#faf3e2}
+.share-btn--gold{background:linear-gradient(135deg,#1d2b50 0%,#0f162b 100%);border-color:rgba(226,190,118,.55);color:var(--gold);box-shadow:0 8px 18px rgba(15,22,43,.2)}
+.share-hint{margin:1px 0 0;text-align:center;font-family:var(--sans);font-size:10.5px;line-height:1.55;color:var(--muted)}
+
+/* ---------- 결과 카드 안 유료 전환 CTA ---------- */
+.conv{margin-top:15px;padding:15px 13px 14px;border-radius:18px;background:linear-gradient(180deg,#121b36 0%,#0f162b 100%);border:1px solid rgba(226,190,118,.34);box-shadow:0 12px 26px rgba(15,22,43,.24)}
+.conv-kicker{margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--gold)}
+.conv-title{margin:0 0 5px;font-family:var(--serif);font-weight:800;font-size:18px;line-height:1.4;color:#fcf8ec}
+.conv-sub{margin:0 0 11px;font-family:var(--body);font-size:12px;line-height:1.6;color:rgba(247,242,230,.66)}
+.pcta{display:flex;flex-direction:column;gap:8px}
+.pcta-card{padding:10px 11px 10px;border-radius:14px;cursor:pointer;background:rgba(255,253,248,.055);border:1.5px solid rgba(226,190,118,.2);transition:.16s}
+.pcta-card.selected{background:rgba(226,190,118,.13);border-color:var(--gold)}
+.pcta-top{display:flex;align-items:center;gap:7px}
+.pcta-tag{font-family:var(--sans);font-size:10px;font-weight:700;color:rgba(226,190,118,.85);letter-spacing:.04em}
+.pcta-price{margin-left:auto;font-family:var(--serif);color:var(--gold);line-height:1;font-size:11px;font-weight:700}
+.pcta-price strong{font-size:17px;font-weight:800}
+.pcta-name{margin:4px 0 8px;font-family:var(--serif);font-weight:700;font-size:13px;line-height:1.4;color:#f6efe0}
+.pcta-opts{display:flex;flex-wrap:wrap;gap:5px}
+.pcta-opt{padding:6px 9px;border-radius:999px;cursor:pointer;border:1px solid rgba(226,190,118,.32);background:rgba(15,22,43,.5);color:rgba(247,242,230,.82);font-family:var(--sans);font-size:11px;font-weight:600;line-height:1.1}
+.pcta-opt b{font-weight:800;color:var(--gold);margin-right:2px}
+.pcta-opt.active{background:var(--gold);border-color:var(--gold);color:#191b2a}
+.pcta-opt.active b{color:#191b2a}
+.conv-picked{margin:10px 0 0;font-family:var(--sans);font-size:11.5px;font-weight:600;line-height:1.5;color:rgba(247,242,230,.78)}
+.conv-picked b{color:var(--gold);font-weight:800}
+.pay-note{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(226,190,118,.1);font-family:var(--sans);font-size:11px;font-weight:700;line-height:1.5;color:var(--gold);text-align:center}
+.cta--conv{display:flex;margin:11px auto 0;height:50px;font-size:15px}
+.conv-desc{margin:10px 0 0;font-family:var(--sans);font-size:11px;line-height:1.65;color:rgba(247,242,230,.62)}
+
+/* ---------- 전체 풀이 예시(샘플) 버튼·모달 ---------- */
+.sample-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;margin-top:12px;padding:8px 12px;border-radius:14px;cursor:pointer;
+  background:#fffaf0;border:1.5px solid var(--gold-2);color:var(--burgundy);font-family:var(--sans);font-size:13px;font-weight:700}
+.sample-btn:active{background:#f7ecd2}
+.sample-note{margin:7px 0 0;text-align:center;font-family:var(--sans);font-size:10.5px;color:var(--muted)}
+.modal{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.modal-backdrop{position:absolute;inset:0;background:rgba(8,13,26,.72)}
+.modal-panel{position:relative;display:flex;flex-direction:column;width:100%;max-width:430px;max-height:90vh;border-radius:24px 24px 0 0;background:var(--ivory);box-shadow:0 -18px 50px rgba(0,0,0,.5);overflow:hidden}
+.modal-head{display:flex;align-items:center;gap:8px;padding:13px 16px;background:linear-gradient(115deg,#1a2749 0%,#0f162b 100%);color:var(--ivory);flex:none}
+.sample-badge{padding:4px 10px;border-radius:999px;background:var(--gold);color:#191b2a;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.04em}
+.modal-head-title{margin:0;font-family:var(--serif);font-size:14px;font-weight:700;color:#fcf8ec}
+.modal-close{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,190,118,.4);background:rgba(226,190,118,.12);color:var(--gold);font-size:14px;cursor:pointer}
+.modal-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sample-meta{margin:0 0 12px;padding:9px 11px;border-radius:12px;background:#fff6e2;border:1px dashed rgba(176,141,87,.5);font-family:var(--sans);font-size:11.5px;line-height:1.55;color:var(--ink-soft)}
+.sample-title{margin:0 0 3px;font-family:var(--serif);font-weight:800;font-size:21px;color:var(--ink)}
+.sample-sub{margin:0 0 13px;font-family:var(--body);font-size:12.5px;color:var(--ink-soft)}
+.sample-sec{margin-top:16px}
+.sample-sec h3{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-family:var(--serif);font-weight:800;font-size:16px;color:var(--ink)}
+.sample-sec h3::before{content:"";width:5px;height:16px;border-radius:3px;background:var(--gold-2)}
+.sample-sec p{margin:0 0 7px;font-family:var(--body);font-size:13px;line-height:1.76;color:var(--ink-soft);word-break:keep-all}
+.sample-sec ul{margin:0 0 6px;padding-left:17px;font-family:var(--body);font-size:12.5px;line-height:1.75;color:var(--ink-soft)}
+.sample-sec li{margin-bottom:4px}
+.sample-table{width:100%;border-collapse:collapse;margin:6px 0 8px;font-family:var(--sans);font-size:11.5px;line-height:1.5}
+.sample-table th,.sample-table td{padding:6px 7px;border-bottom:1px solid rgba(176,141,87,.22);text-align:left;vertical-align:top}
+.sample-table th{color:var(--gold-deep);font-weight:700;white-space:nowrap}
+.sample-foot{margin:18px 0 0;padding:11px 12px;border-radius:13px;background:#101a33;color:rgba(247,242,230,.82);font-family:var(--sans);font-size:11.5px;line-height:1.65}
+.sample-foot b{color:var(--gold)}
+.sample-actions{display:flex;gap:8px;margin-top:12px}
+
+/* ---------- 유료 신청 요약 / 결제 안내 ---------- */
+.pay-box{margin-top:13px;padding:12px 13px;border-radius:15px;background:#fff6e2;border:1px dashed rgba(176,141,87,.5)}
+.pay-box-title{margin:0 0 5px;font-family:var(--sans);font-size:12px;font-weight:800;color:var(--burgundy)}
+.pay-box p{margin:0 0 6px;font-family:var(--sans);font-size:11.5px;line-height:1.62;color:var(--ink-soft)}
+.pay-box p:last-child{margin-bottom:0}
+.pay-notice{margin-top:10px;padding:11px 12px;border-radius:13px;background:#101a33;border:1px solid rgba(226,190,118,.35);color:#f6efe0;font-family:var(--sans);font-size:12px;line-height:1.6}
+.pay-notice > b{display:block;margin-bottom:3px;color:var(--gold);font-size:12.5px}
+.pay-notice .pn-em{color:var(--gold);font-weight:800}
+.btn-pay{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:48px;margin-top:9px;border-radius:14px;cursor:pointer;
+  background:linear-gradient(135deg,#f3dda6 0%,#e2be76 46%,#c9a45c 100%);border:0;color:#191b2a;font-family:var(--sans);font-size:14px;font-weight:800;box-shadow:0 8px 18px rgba(226,190,118,.25)}
+.done-cta-primary{display:flex;margin:14px auto 0;font-size:15.5px}
+
+/* ---------- 결제 후 전체 리포트 ---------- */
+.paid-head{padding:16px 16px 14px;border-radius:22px;color:var(--ivory);background:radial-gradient(120% 130% at 12% -10%,#2a3c73 0%,#182444 48%,#0f162b 100%);box-shadow:0 12px 28px rgba(15,22,43,.25)}
+.paid-badge{margin:0 0 7px;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold)}
+.paid-title{margin:0 0 6px;font-family:var(--serif);font-weight:800;font-size:22px;line-height:1.35;color:#fcf8ec}
+.paid-meta{margin:0;font-family:var(--sans);font-size:11.5px;line-height:1.55;color:rgba(247,242,230,.7)}
+.paid-panel{margin-top:13px;padding:14px 14px 15px;border-radius:20px;background:var(--paper);border:1.5px solid rgba(176,141,87,.3);box-shadow:0 12px 28px rgba(46,38,33,.08)}
+.paid-sec{margin-top:15px}
+.paid-sec:first-child{margin-top:0}
+.paid-sec h3{margin:0 0 6px;font-family:var(--serif);font-weight:800;font-size:16.5px;color:var(--ink)}
+.paid-sec p{margin:0 0 7px;font-family:var(--body);font-size:13px;line-height:1.78;color:var(--ink-soft);word-break:keep-all}
+.paid-loading{padding:30px 10px;text-align:center;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink-soft)}
+.paid-loading b{display:block;margin-bottom:6px;font-family:var(--serif);font-size:18px;color:var(--ink)}
+.paid-actions{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+.spinner{display:inline-block;width:22px;height:22px;margin-bottom:10px;border-radius:50%;border:2.5px solid rgba(176,141,87,.3);border-top-color:var(--gold-2);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
 /* ---------- 완료 화면 ---------- */
 .done-badge{width:64px;height:64px;margin:4px auto 14px;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#f8e6b8,#e2be76 56%,#c9a45c);box-shadow:0 12px 28px rgba(201,164,92,.38),inset 0 1px 0 rgba(255,255,255,.55)}
@@ -269,7 +391,7 @@ main{padding-bottom:6px}
 
 .msg-preview{margin-top:14px;padding:13px 14px;border-radius:18px;background:#101a33;box-shadow:inset 0 0 0 1px rgba(226,190,118,.25)}
 .msg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--gold)}
-.msg-head .mini-btn{height:30px;padding:0 10px;border-radius:9px;border-color:rgba(226,190,118,.4);background:rgba(226,190,118,.12);color:var(--gold);font-size:11px}
+.msg-head .mini-btn{height:30px;padding:0 10px;border-radius:9px;border:1px solid rgba(226,190,118,.4);background:rgba(226,190,118,.12);color:var(--gold);font-family:var(--sans);font-size:11px;font-weight:700;cursor:pointer}
 .msg-preview pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:12px;line-height:1.72;color:#ece3d0}
 
 .cta--done{display:flex;margin:16px auto 0;font-size:15.5px}
@@ -303,7 +425,7 @@ main{padding-bottom:6px}
 .foot-copy{margin:16px 0 0;font-family:var(--sans);font-size:10.5px;letter-spacing:.02em;color:rgba(247,242,230,.42)}
 
 /* ---------- Toast ---------- */
-.toast{position:fixed;left:50%;bottom:26px;z-index:60;max-width:340px;padding:12px 18px;border-radius:999px;text-align:center;
+.toast{position:fixed;left:50%;bottom:26px;z-index:90;max-width:340px;padding:12px 18px;border-radius:999px;text-align:center;
   background:rgba(15,22,43,.96);border:1px solid rgba(226,190,118,.4);color:var(--ivory);
   font-family:var(--sans);font-size:12.5px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.4);
   opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .25s,transform .25s}
@@ -341,13 +463,13 @@ main{padding-bottom:6px}
 
     <button class="cta" id="heroCta" type="button">
       <span class="cta-gift" aria-hidden="true">🎁</span>
-      <span>무료 미니 사주 받아 보기</span>
+      <span>무료 미니 사주 바로 보기</span>
       <span class="cta-arrow" aria-hidden="true">→</span>
     </button>
 
     <ul class="trust">
       <li>전통 명리학 기반</li>
-      <li>입금 확인 후 1시간 이내</li>
+      <li>무료 미니 사주 즉시 결과</li>
       <li>5일 내 개인정보 파기</li>
     </ul>
   </header>
@@ -357,15 +479,19 @@ main{padding-bottom:6px}
     <section class="section" id="products" aria-labelledby="productsTitle">
       <p class="sec-kicker">01 · 라인업</p>
       <h2 class="sec-title" id="productsTitle">어떤 풀이를 받아 볼까요?</h2>
-      <p class="sec-lead">카드를 눌러 상품을 고르세요. 부담 없이 무료 미니 사주부터 시작해도 좋아요.</p>
+      <p class="sec-lead">카드를 눌러 상품을 고르세요. 무료 미니 사주는 입력하자마자 0초 만에 결과 카드가 떠요.</p>
       <div class="products" id="productList" role="radiogroup" aria-label="상품 선택"></div>
+      <button type="button" class="sample-btn" id="openSample">
+        <span aria-hidden="true">📖</span> 실제 전체 풀이 예시 보기 (A형 · 2027 정미년)
+      </button>
+      <p class="sample-note">2,900원 유료 상품과 같은 구성의 샘플이에요 · 고정된 예시 데이터</p>
     </section>
 
     <!-- ================= 간편 신청서 ================= -->
     <section class="section" id="apply" aria-labelledby="applyTitle">
       <p class="sec-kicker">02 · 간편 신청서</p>
       <h2 class="sec-title" id="applyTitle">골라서 누르기만 하면 돼요</h2>
-      <p class="sec-lead">줄글로 길게 쓰지 않아도 괜찮아요. 아래 박스만 채우면 신청서가 완성돼요.</p>
+      <p class="sec-lead">줄글로 길게 쓰지 않아도 괜찮아요. 아래 박스만 채우고 <b>무료 미니 사주 바로 보기</b>를 눌러 보세요.</p>
 
       <div class="sheet">
         <div class="picked" id="pickedBar">
@@ -418,6 +544,7 @@ main{padding-bottom:6px}
               <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="음력">음력</button>
               <button type="button" class="seg-btn" role="radio" aria-checked="false" data-value="음력(윤달)">음력 윤달</button>
             </div>
+            <p class="hint hint-gold hidden" id="leapHint"></p>
           </div>
 
           <div class="field">
@@ -458,16 +585,6 @@ main{padding-bottom:6px}
             <p class="err" id="err-concern" role="alert"></p>
           </div>
 
-          <div class="field hidden" id="payerField">
-            <label class="lbl" for="payer">입금자명</label>
-            <div class="payer-row">
-              <input class="input" id="payer" name="payer" type="text" maxlength="20" placeholder="예: 김하늘A" autocomplete="off">
-              <button type="button" class="mini-btn" id="fillPayer">호칭으로 채우기</button>
-            </div>
-            <p class="hint" id="payerHint">‘이름 + 상품 코드’로 적어 주세요 · 예: 김하늘A</p>
-            <p class="err" id="err-payer" role="alert"></p>
-          </div>
-
           <label class="agree" for="agree">
             <input type="checkbox" id="agree">
             <span class="agree-box" aria-hidden="true"></span>
@@ -475,22 +592,31 @@ main{padding-bottom:6px}
           </label>
           <p class="err" id="err-agree" role="alert"></p>
 
-          <button class="submit" type="submit" id="submitBtn">신청서 완성하기 <span aria-hidden="true">→</span></button>
-          <p class="submit-note">작성한 내용은 카카오톡에 보낼 수 있게 깔끔하게 정리돼요.</p>
+          <button class="submit" type="submit" id="submitBtn">🎁 무료 미니 사주 바로 보기 →</button>
+          <p class="submit-note" id="submitNote">입력한 정보는 이 브라우저에서만 계산돼요 · 결과 카드가 바로 아래에 떠요.</p>
         </form>
       </div>
+
+      <!-- 무료 미니 사주 결과 카드 (0초 즉시 · 서버비 0원) -->
+      <div class="result hidden" id="freeResult" aria-live="polite"></div>
     </section>
 
-    <!-- ================= 신청 완료 ================= -->
+    <!-- ================= 유료 신청 요약 ================= -->
     <section class="section hidden" id="done" aria-labelledby="doneTitle">
       <div class="done-badge" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
       </div>
-      <p class="sec-kicker center">03 · 신청서 완성</p>
-      <h2 class="done-title center" id="doneTitle">신청서가 완성되었어요</h2>
-      <p class="done-lead center">아래 내용을 카카오톡 채팅방에 보내면 신청이 끝나요.</p>
+      <p class="sec-kicker center">03 · 유료 신청 요약</p>
+      <h2 class="done-title center" id="doneTitle">신청서가 준비됐어요</h2>
+      <p class="done-lead center">아래 내용을 카카오톡 1:1 채팅으로 보내 주시면 카드·간편결제 링크를 발송해 드립니다.</p>
 
       <dl class="summary" id="summaryCard"></dl>
+
+      <div class="pay-box">
+        <p class="pay-box-title">💳 결제 안내</p>
+        <p>신용카드 · 카카오페이 · 네이버페이 · 토스페이 링크결제 (오픈 준비 중)</p>
+        <p>결제 완료 후 바로 이 페이지에서 전체 풀이 리포트를 열람하고, 카카오톡으로 다시 보기 링크와 내역을 받아보실 수 있어요.</p>
+      </div>
 
       <div class="msg-preview">
         <div class="msg-head">
@@ -502,20 +628,29 @@ main{padding-bottom:6px}
 
       <button class="cta cta--done" id="btnCopyOpen" type="button">
         <span aria-hidden="true">💬</span>
-        <span>카톡에 한 번에 복사하고 채팅방 열기</span>
+        <span>카톡으로 결제 링크 요청하기</span>
       </button>
-      <a class="link-open" id="kakaoOpenLink" href="http://pf.kakao.com/_ibxhkX/chat" target="_blank" rel="noopener">채팅방이 안 열리면 여기를 눌러 주세요 →</a>
+      <button class="btn-pay" id="btnPayNow" type="button">
+        <span aria-hidden="true">💳</span> 카드·간편결제로 결제하기
+      </button>
+      <div class="pay-notice hidden" id="payNotice" role="status"></div>
+      <a class="link-open" id="kakaoOpenLink" href="https://pf.kakao.com/_ibxhkX/chat" target="_blank" rel="noopener">채팅방이 안 열리면 여기를 눌러 주세요 →</a>
 
       <div class="done-actions">
         <button type="button" class="ghost" id="btnCopyOnly">복사만 하기</button>
         <button type="button" class="ghost" id="btnEdit">← 신청서 고치기</button>
       </div>
 
-      <p class="done-note">유료 상품은 채팅방에서 안내받은 계좌로 입금하시면 돼요.<br>입금 확인 후 1시간 이내 풀이를 보내 드려요.</p>
+      <p class="done-note">결제가 완료되면 이 페이지에서 전체 풀이 리포트를 바로 열람할 수 있어요.<br>카카오톡으로 다시 보기 링크와 결제 내역도 함께 보내 드려요.</p>
 
-      <!-- [연동 자리] Google Forms / 백엔드 연동 시: index.html 상단 스크립트의 FORM_ENDPOINT 에 응답 주소를 넣으면
-           신청서 완성 시 아래 형식의 JSON을 자동으로 전송합니다.
-           { line, code, codeName, price, priceLabel, paid, nickname, gender, birth, cal, time, concern, payer } -->
+      <!-- [연동 자리] Cloudflare Workers(saju-2900/worker) 연동 시:
+           POST {PAYMENT_API_BASE}/api/orders → payurl 이동,
+           결제 후 returnurl(?order=...&token=...)로 돌아오면 GET /api/orders/{order}?token=... 서버 검증. -->
+    </section>
+
+    <!-- ================= 결제 후 전체 리포트 (?order=&token= 서버 검증) ================= -->
+    <section class="section hidden" id="paidReport" aria-labelledby="paidReportTitle">
+      <div id="paidReportBody"></div>
     </section>
   </main>
 
@@ -529,10 +664,21 @@ main{padding-bottom:6px}
     </div>
 
     <details class="acc">
+      <summary>결제 안내</summary>
+      <div class="acc-body">
+        <ul>
+          <li>결제는 <b>신용카드 · 카카오페이 · 네이버페이 · 토스페이 링크결제</b>로 진행돼요 (오픈 준비 중).</li>
+          <li>카카오톡 1:1 채팅으로 신청서를 보내 주시면 결제 링크를 발송해 드려요.</li>
+          <li>결제 완료 후 바로 이 페이지에서 전체 풀이 리포트를 열람하고, 카카오톡으로 다시 보기 링크와 내역을 받아 보실 수 있어요.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
       <summary>환불 규정</summary>
       <div class="acc-body">
         <ul>
-          <li><b>입금 후 풀이 발송 전</b> — 100% 환불 (요청 즉시 3영업일 이내 이체)</li>
+          <li><b>결제 후 풀이 발송 전</b> — 100% 환불 (요청 즉시 3영업일 이내 처리)</li>
           <li><b>발송 후</b> — 받지 못했거나, 생년월일시를 잘못 반영했거나, 다른 분의 풀이가 오거나, 약속한 항목이 빠진 경우 다시 써 드리거나 전액 환불해 드려요.</li>
           <li>단순 변심에 의한 환불은 디지털 콘텐츠 특성상 어려워요.</li>
         </ul>
@@ -547,6 +693,7 @@ main{padding-bottom:6px}
           <li>받은 생년월일·태어난 시간·고민 내용은 <b>풀이 발송 후 5일 이내</b> 파기해요.</li>
           <li>원하시면 언제든 지금 바로 삭제해 드려요. 채팅으로 ‘삭제’라고 보내 주세요.</li>
           <li>거래 기록(이름·금액·일시)은 전자상거래법에 따라 5년간 보관해요.</li>
+          <li>무료 미니 사주는 브라우저에서만 계산되며, 결과 링크에는 호칭·성별·생년월일·시간만 담겨요.</li>
         </ul>
       </div>
     </details>
@@ -566,32 +713,148 @@ main{padding-bottom:6px}
     </details>
 
     <div class="foot-links">
-      <a href="http://pf.kakao.com/_ibxhkX/chat" target="_blank" rel="noopener">💬 카카오톡 채널 ‘팔자봄’ 1:1 채팅 →</a>
+      <a href="https://pf.kakao.com/_ibxhkX/chat" target="_blank" rel="noopener">💬 카카오톡 채널 ‘팔자봄’ 1:1 채팅 →</a>
     </div>
     <p class="foot-copy">© 2027 팔자봄 · 전통 명리학 기반 재미·참고용</p>
   </footer>
 </div>
 
+<!-- ================= 전체 풀이 예시 모달 (고정 샘플 데이터) ================= -->
+<div class="modal hidden" id="sampleModal" role="dialog" aria-modal="true" aria-labelledby="sampleModalTitle">
+  <div class="modal-backdrop" id="sampleBackdrop"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <span class="sample-badge">미리보기 샘플</span>
+      <p class="modal-head-title" id="sampleModalTitle">A형 · 2027 정미년 풀이 예시</p>
+      <button type="button" class="modal-close" id="sampleClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-scroll" id="sampleContent">
+      <p class="sample-meta">🎓 <b>미리보기 샘플</b> — 실제 고객 풀이가 아니에요. 고정된 예시 데이터(1992년 5월 15일 양력 · 여성 · 오시)로 만든 2,900원 A형 구성 예시입니다.</p>
+      <h3 class="sample-title">하늘 님의 2027 정미년 풀이</h3>
+      <p class="sample-sub">A형 · 2027 신년 핵심 운세 (사주 4주 · 오행 해석 · 총운 · 재물 · 연애 · 건강 · 월별 포인트 · 행동 가이드)</p>
+
+      <div class="sample-sec">
+        <h3>사주 네 기둥</h3>
+        <div class="pillars">
+          <div class="pillar"><span class="pillar-lbl">시주</span><span class="pillar-char el-mok">갑</span><span class="pillar-char el-hwa">오</span><span class="pillar-el">목·화</span></div>
+          <div class="pillar"><span class="pillar-lbl">일주</span><span class="pillar-char el-geum">신</span><span class="pillar-char el-mok">묘</span><span class="pillar-el">금·목</span></div>
+          <div class="pillar"><span class="pillar-lbl">월주</span><span class="pillar-char el-mok">을</span><span class="pillar-char el-hwa">사</span><span class="pillar-el">목·화</span></div>
+          <div class="pillar"><span class="pillar-lbl">연주</span><span class="pillar-char el-su">임</span><span class="pillar-char el-geum">신</span><span class="pillar-el">수·금</span></div>
+        </div>
+        <p style="margin-top:9px"><b>신묘일주 · 섬세한 감각</b> — 양력 1992.5.15 (음력 1992.4.13) · 오시</p>
+      </div>
+
+      <div class="sample-sec">
+        <h3>오행 해석 (8글자)</h3>
+        <div class="result-ohang" style="margin-top:4px">
+          <div class="oh-head"><span>오행 (8글자)</span><span class="oh-sum">목 3 · 화 2 · 토 0 · 금 2 · 수 1</span></div>
+          <div class="ohang">
+            <div class="oh-item"><span class="oh-name el-mok">목</span><span class="oh-count">3</span><span class="oh-track"><span class="oh-fill fill-mok" style="width:100%"></span></span></div>
+            <div class="oh-item"><span class="oh-name el-hwa">화</span><span class="oh-count">2</span><span class="oh-track"><span class="oh-fill fill-hwa" style="width:67%"></span></span></div>
+            <div class="oh-item"><span class="oh-name el-to">토</span><span class="oh-count">0</span><span class="oh-track"><span class="oh-fill fill-to" style="width:0%"></span></span></div>
+            <div class="oh-item"><span class="oh-name el-geum">금</span><span class="oh-count">2</span><span class="oh-track"><span class="oh-fill fill-geum" style="width:67%"></span></span></div>
+            <div class="oh-item"><span class="oh-name el-su">수</span><span class="oh-count">1</span><span class="oh-track"><span class="oh-fill fill-su" style="width:33%"></span></span></div>
+          </div>
+        </div>
+        <p>일간은 <b>辛金(신금)</b> — 보석처럼 맑고 섬세한 기운이 중심이에요. 여덟 글자에 목(木)이 셋으로 가장 많고, 토(土)는 하나도 없어요. 시작하고 뻗어 나가는 힘은 좋지만, 그것을 받쳐 주고 마무리하는 중심(토)이 비어 있어요. 2027 정미년의 미(未)가 바로 그 토 기운이라, 올해는 부족한 중심을 채워 주는 해가 됩니다. 화(火) 두 글자가 금(金)을 단련하니, 다듬어질수록 값어치가 올라가는 구조예요.</p>
+      </div>
+
+      <div class="sample-sec">
+        <h3>① 2027 정미년 총운 — 편관(偏官)의 해</h3>
+        <p>2027 정미년(丁未)은 일간 辛金에게 丁火가 <b>편관</b>으로 작용하는 해예요. 편관은 책임과 압박이 커지는 대신, 버티고 나면 단단하게 성장하는 기운이에요. 여기에 시지 午火가 세운 未土와 합(午未合)을 이루어, 혼자 감당하기보다 사람과 손을 잡을 때 일이 풀립니다.</p>
+        <p>상반기에는 새로운 역할이나 자리가 주어지고, 하반기에는 그것을 안정적으로 자리 잡게 하는 흐름이에요. 전체적으로 '벼려져서 단단해지는 한 해'라고 읽을 수 있어요.</p>
+      </div>
+
+      <div class="sample-sec">
+        <h3>② 재물운</h3>
+        <p>재성(財星)이 목(木)으로 두 자리, 사주에 재물의 씨앗은 이미 충분해요. 2027년은 편관의 해라 돈이 크게 요동치기보다는 책임을 맡으면서 안정적으로 오르는 흐름이에요. 특히 4월(갑진월)과 10월(경술월)에는 지출 계획을 먼저 세워 두면 새는 돈을 막을 수 있어요. 큰 투자나 보증은 피하고, 두 달 치 생활비를 여유로 남겨 두는 게 좋아요.</p>
+      </div>
+
+      <div class="sample-sec">
+        <h3>③ 연애·관계운</h3>
+        <p>시지 午와 세운 未가 합을 이루니, 2027년에는 인연이 자연스럽게 이어지는 자리가 생겨요. 이미 인연이 있다면 관계가 한 단계 깊어지는 시기이고, 혼자라면 6월(병오월)과 8월(무신월)에 사람을 만나는 자리가 열려요. 다만 편관의 해에는 감정이 앞서기 쉬우니, 중요한 말은 하루 재우고 하는 게 좋아요.</p>
+      </div>
+
+      <div class="sample-sec">
+        <h3>④ 건강운</h3>
+        <p>토 기운이 비어 있어 소화기와 위장이 예민해지기 쉬워요. 환절기(4·7·10월)에는 식사 시간을 일정하게 지키고 카페인보다 따뜻한 차를 챙기세요. 화 기운이 강한 6~7월에는 수면 부족과 피부 트러블을 조심하세요. 주 2~3회 가벼운 산책과 스트레칭이 가장 좋은 처방이에요.</p>
+      </div>
+
+      <div class="sample-sec">
+        <h3>⑤ 월별 포인트 (2027)</h3>
+        <table class="sample-table">
+          <thead><tr><th>달</th><th>월건</th><th>포인트</th></tr></thead>
+          <tbody>
+            <tr><th>1월</th><td>신축</td><td>정리와 계획 — 미뤄 둔 일을 마무리</td></tr>
+            <tr><th>2월</th><td>임인</td><td>입춘 뒤 새 해 시작 — 새 일은 작게 시작</td></tr>
+            <tr><th>3월</th><td>계묘</td><td>목 기운 왕성 — 추진하되 서두르지 않기</td></tr>
+            <tr><th>4월</th><td>갑진</td><td>지출 점검 — 이번 달 예산 먼저 세우기</td></tr>
+            <tr><th>5월</th><td>을사</td><td>이동·변화 — 일정에 여유 두기</td></tr>
+            <tr><th>6월</th><td>병오</td><td>인연·표현 활발 — 감정 조절</td></tr>
+            <tr><th>7월</th><td>정미</td><td>세운과 같은 달 — 큰 결정은 한 박자 쉬기</td></tr>
+            <tr><th>8월</th><td>무신</td><td>수확·정리 — 성과를 문서로 남기기</td></tr>
+            <tr><th>9월</th><td>기유</td><td>관계 정리 — 중요한 약속은 다시 확인</td></tr>
+            <tr><th>10월</th><td>경술</td><td>지출 주의 — 계약서 꼼꼼히 보기</td></tr>
+            <tr><th>11월</th><td>신해</td><td>휴식·충전 — 몸을 먼저 챙기기</td></tr>
+            <tr><th>12월</th><td>임자</td><td>마무리 — 내년 계획 세우기</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sample-sec">
+        <h3>⑥ 행동 가이드</h3>
+        <ul>
+          <li>중심(토)을 채우는 루틴: 아침 식사 거르지 않기, 매일 10분 정리하기.</li>
+          <li>큰 결정은 하루 재우고, 지출은 두 달 치 생활비를 남겨 두기.</li>
+          <li>사람과의 약속은 문서·메시지로 한 번 더 남기기.</li>
+          <li>6~7월에는 잠을 줄이지 말고, 주 2회 가벼운 운동하기.</li>
+        </ul>
+        <p><b>⑦ 올해의 행운 키워드</b> — 색 노랑·베이지 · 방향 중앙(남서쪽) · 한 마디 “천천히 가면 오래 가요”</p>
+      </div>
+
+      <div class="sample-foot">
+        <b>미리보기 샘플이에요.</b> 실제 신청하시면 입력하신 생년월일시로 만세력을 계산한 <b>내 사주</b> 풀이를 받아 보실 수 있어요. 전통 명리학을 바탕으로 한 재미·참고용이며, 건강·투자·소송 같은 중요한 결정은 전문가와 상의해 주세요.
+        <div class="sample-actions">
+          <button type="button" class="share-btn share-btn--gold" id="sampleToFree">🎁 내 무료 미니 사주 보기</button>
+          <button type="button" class="share-btn" id="sampleCloseBottom">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/saju.js"></script>
 <script>
 (function () {
   'use strict';
 
-  /* ---------------- 설정 ---------------- */
-  var KAKAO_URL = 'http://pf.kakao.com/_ibxhkX/chat';   // 카카오톡 채널 '팔자봄' 1:1 채팅
+  /* ================================================================
+     설정
+     ================================================================ */
+  var KAKAO_URL = 'https://pf.kakao.com/_ibxhkX/chat';   // 카카오톡 채널 '팔자봄' 1:1 채팅
   // [연동 자리] 백엔드·Google Forms 주소를 넣으면 신청서 완성 시 payload를 POST로 보냅니다.
   var FORM_ENDPOINT = null;
+  // ---- 결제·리포트 API 연동 슬롯 (Cloudflare Workers: saju-2900/worker) ----
+  // Workers 배포 후 주소만 넣으면 주문 생성 → PayApp 결제창 이동 → 웹훅 검증 → 이 페이지에서 전체 리포트 열람이 연결됩니다.
+  // 예: PAYMENT_API_BASE = 'https://paljabom-api.<subdomain>.workers.dev';
+  // null 인 동안에는 가짜 결제창을 띄우지 않고 "결제 시스템 심사 오픈 준비 중" 안내만 보여 줍니다.
+  var PAYMENT_API_BASE = null;
 
-  /* ---------------- 상품 데이터 ---------------- */
+  var E = window.SajuEngine;
+
+  /* ================================================================
+     상품 데이터 (가격은 서버 화이트리스트와 동일하게 유지)
+     ================================================================ */
   var LINES = [
     {
       id: 'free', tag: '🎁 무료', tagStyle: 'free', price: 0,
       cardTitle: '무료 미니 사주',
-      cardDesc: '약 200~300자 · 타고난 기질 한 문장, 2027 핵심 흐름, 조심할 시기, 올해의 행운 키워드',
+      cardDesc: '입력 즉시 0초 결과 · 약 200~300자 · 타고난 기질, 2027 핵심 흐름, 조심할 시기, 올해의 행운 키워드',
       codes: [
         { code: '무료', chip: null, name: '무료 미니 사주', codeLabel: '', paid: false, needConcern: false,
-          detail: '1회 · 약 200~300자 · 타고난 기질 · 2027 핵심 흐름 · 조심할 시기 · 행운 키워드(색·방향)' }
+          detail: '0초 즉시 · 만세력 4주 · 오행 막대 · 약 200~300자 · 타고난 기질 · 2027 핵심 흐름 · 조심할 시기 · 행운 키워드(색·방향)' }
       ]
     },
     {
@@ -632,9 +895,13 @@ main{padding-bottom:6px}
   ];
 
   var state = { lineId: 'free', code: '무료', gender: '', cal: '양력' };
-  var lastPayload = null;
+  var convChoice = null;     // 결과 카드 안 유료 전환 선택 { lineId, code }
+  var lastFree = null;       // 마지막 무료 미니 사주 계산 결과
+  var lastPayload = null;    // 마지막 신청서 데이터 { data, message }
 
-  /* ---------------- 유틸 ---------------- */
+  /* ================================================================
+     유틸
+     ================================================================ */
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -654,8 +921,20 @@ main{padding-bottom:6px}
     var line = findLine(state.lineId);
     return { line: line, code: findCode(line, state.code) };
   }
+  function elClass(el) { return 'el-' + ['mok', 'hwa', 'to', 'geum', 'su'][el]; }
+  function fillClass(el) { return 'fill-' + ['mok', 'hwa', 'to', 'geum', 'su'][el]; }
 
-  /* ---------------- 상품 카드 렌더 ---------------- */
+  function pillarsKorean(r) {
+    var p = r.pillars;
+    return '연주 ' + p.year.stem + p.year.branch
+      + ' · 월주 ' + p.month.stem + p.month.branch
+      + ' · 일주 ' + p.day.stem + p.day.branch
+      + ' · 시주 ' + (p.hour ? p.hour.stem + p.hour.branch : '모름');
+  }
+
+  /* ================================================================
+     상품 카드 렌더
+     ================================================================ */
   var productList = $('productList');
 
   function renderProducts() {
@@ -715,18 +994,14 @@ main{padding-bottom:6px}
     $('concernRec').textContent = '꼭 필요해요';
     $('concernNote').textContent = code.needConcern ? '이 상품에 필요한 한 줄' : '(선택)';
 
-    // 입금자명 노출
-    var paid = !!code.paid;
-    $('payerField').classList.toggle('hidden', !paid);
-    var payer = $('payer');
-    if (paid) {
-      var nick = $('nickname').value.trim();
-      $('payerHint').textContent = '‘이름 + 상품 코드’로 적어 주세요 · 예: ' + (nick || '김하늘') + code.codeLabel;
-      payer.setAttribute('placeholder', '예: ' + (nick || '김하늘') + code.codeLabel);
-      if (payer.getAttribute('data-auto') === '1') {
-        payer.value = (nick || '김하늘') + code.codeLabel;
-      }
-    }
+    // 신청 버튼 라벨
+    var isFree = line.id === 'free';
+    $('submitBtn').innerHTML = isFree
+      ? '<span aria-hidden="true">🎁</span> 무료 미니 사주 바로 보기 <span aria-hidden="true">→</span>'
+      : '유료 신청서 완성하기 <span aria-hidden="true">→</span>';
+    $('submitNote').textContent = isFree
+      ? '입력한 정보는 이 브라우저에서만 계산돼요 · 결과 카드가 바로 아래에 떠요.'
+      : '작성한 내용은 카카오톡에 보낼 수 있게 깔끔하게 정리돼요.';
   }
 
   function selectLine(lineId, code) {
@@ -755,7 +1030,9 @@ main{padding-bottom:6px}
     selectLine(card.getAttribute('data-line'));
   });
 
-  /* ---------------- 생년월일 드롭다운 ---------------- */
+  /* ================================================================
+     생년월일 드롭다운
+     ================================================================ */
   var byear = $('byear'), bmonth = $('bmonth'), bday = $('bday');
   (function fillDate() {
     var yHtml = '<option value="">년도</option>';
@@ -778,22 +1055,37 @@ main{padding-bottom:6px}
     for (var d = 1; d <= max; d++) html += '<option value="' + d + '">' + d + '일</option>';
     bday.innerHTML = html;
     if (keep && parseInt(keep, 10) <= max) bday.value = keep;
+    updateCalHint();
+  }
+  function updateCalHint() {
+    var el = $('leapHint');
+    if (state.cal !== '음력(윤달)') { el.classList.add('hidden'); el.textContent = ''; return; }
+    var y = parseInt(byear.value, 10);
+    el.classList.remove('hidden');
+    if (!y) { el.textContent = '윤달이 있는 해와 월을 골라 주세요.'; return; }
+    var lm = E.leapMonth(y);
+    el.textContent = lm ? (y + '년 윤달은 윤' + lm + '월이에요.') : (y + '년은 윤달이 없어요.');
   }
   byear.addEventListener('change', function () { fillDays(); clearError('birth'); });
   bmonth.addEventListener('change', function () { fillDays(); clearError('birth'); });
   bday.addEventListener('change', function () { clearError('birth'); });
 
-  /* ---------------- 세그먼트 버튼 ---------------- */
+  /* ================================================================
+     세그먼트 버튼
+     ================================================================ */
+  function setSeg(el, value) {
+    var btns = el.querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-value') === value;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
   function bindSeg(el, field) {
     el.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('.seg-btn') : null;
       if (!btn) return;
-      var btns = el.querySelectorAll('.seg-btn');
-      for (var i = 0; i < btns.length; i++) {
-        var on = btns[i] === btn;
-        btns[i].classList.toggle('active', on);
-        btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
-      }
+      setSeg(el, btn.getAttribute('data-value'));
       state[field] = btn.getAttribute('data-value');
       el.classList.remove('invalid');
       if (field === 'gender') clearError('gender');
@@ -803,39 +1095,25 @@ main{padding-bottom:6px}
   bindSeg($('segGender'), 'gender');
   bindSeg($('segCal'), 'cal');
 
-  /* ---------------- 입력 보조 ---------------- */
-  var nickname = $('nickname'), btime = $('btime'), concern = $('concern'), payer = $('payer'), agree = $('agree');
+  /* ================================================================
+     입력 보조
+     ================================================================ */
+  var nickname = $('nickname'), btime = $('btime'), concern = $('concern'), agree = $('agree');
 
   nickname.addEventListener('input', function () {
     clearError('nickname');
     updateSelection();
   });
-
   btime.addEventListener('change', function () { clearError('time'); });
-
   concern.addEventListener('input', function () {
     $('concernCount').textContent = concern.value.length + ' / 80';
     clearError('concern');
   });
-
-  payer.addEventListener('input', function () {
-    payer.setAttribute('data-auto', '0');
-    clearError('payer');
-  });
-
-  $('fillPayer').addEventListener('click', function () {
-    var cur = current();
-    var nick = nickname.value.trim() || '김하늘';
-    payer.value = nick + cur.code.codeLabel;
-    payer.setAttribute('data-auto', '1');
-    clearError('payer');
-    payer.focus();
-    payer.setSelectionRange(payer.value.length, payer.value.length);
-  });
-
   agree.addEventListener('change', function () { if (agree.checked) hideErr('err-agree'); });
 
-  /* ---------------- 에러 처리 ---------------- */
+  /* ================================================================
+     에러 처리
+     ================================================================ */
   function showErr(key, msg) {
     var el = $('err-' + key);
     if (el) { el.textContent = msg; el.classList.add('show'); }
@@ -854,10 +1132,86 @@ main{padding-bottom:6px}
     if (key === 'birth') { mark(byear, false); mark(bmonth, false); mark(bday, false); }
     if (key === 'time') mark(btime, false);
     if (key === 'concern') mark(concern, false);
-    if (key === 'payer') mark(payer, false);
     if (key === 'gender') $('segGender').classList.remove('invalid');
   }
 
+  /* ================================================================
+     입력값 읽기 · URL 공유 파라미터
+     ================================================================ */
+  function calCode() { return state.cal === '양력' ? 'solar' : state.cal === '음력' ? 'lunar' : 'lunarLeap'; }
+  function calLabel(code) { return code === 'lunar' ? '음력' : code === 'lunarLeap' ? '음력(윤달)' : '양력'; }
+  function timeToHour(v) {
+    if (!v || v.indexOf('모름') === 0) return null;
+    for (var i = 0; i < E.HOUR_OPTIONS.length; i++) {
+      if (v.indexOf(E.HOUR_OPTIONS[i].label) === 0) return i;
+    }
+    return null;
+  }
+  function hourToTimeValue(h) {
+    if (h === null || h === undefined || h < 0) return '모름';
+    var o = E.HOUR_OPTIONS[h];
+    return o.label + ' (' + o.range + ')';
+  }
+  function getInputs() {
+    return {
+      name: nickname.value.trim(),
+      gender: state.gender,
+      cal: calCode(),
+      y: parseInt(byear.value, 10) || 0,
+      m: parseInt(bmonth.value, 10) || 0,
+      d: parseInt(bday.value, 10) || 0,
+      hour: timeToHour(btime.value)
+    };
+  }
+
+  // 결과 링크 URL (?n=호칭&g=f|m&cal=s|l|lp&y=&m=&d=&h=0..11|x&r=1) — DB 없이 입력값만 인코딩
+  function buildShareUrl(inp) {
+    var base = location.href.split('#')[0].split('?')[0];
+    var q = [
+      'n=' + encodeURIComponent(inp.name || ''),
+      'g=' + (inp.gender === '남성' ? 'm' : 'f'),
+      'cal=' + (inp.cal === 'lunar' ? 'l' : inp.cal === 'lunarLeap' ? 'lp' : 's'),
+      'y=' + inp.y, 'm=' + inp.m, 'd=' + inp.d,
+      'h=' + (inp.hour === null || inp.hour === undefined ? 'x' : inp.hour),
+      'r=1'
+    ];
+    return base + '?' + q.join('&');
+  }
+
+  function readShareParams() {
+    var p;
+    try { p = new URLSearchParams(location.search); } catch (e) { return null; }
+    if (p.get('r') !== '1') return null;
+    var y = parseInt(p.get('y'), 10), m = parseInt(p.get('m'), 10), d = parseInt(p.get('d'), 10);
+    if (!y || !m || !d || y < 1935 || y > 2012) return null;
+    var name = (p.get('n') || '').slice(0, 12);
+    var g = p.get('g') === 'm' ? '남성' : '여성';
+    var calRaw = p.get('cal');
+    var cal = calRaw === 'l' ? '음력' : calRaw === 'lp' ? '음력(윤달)' : '양력';
+    var hRaw = p.get('h');
+    var hour = (hRaw === null || hRaw === 'x' || hRaw === '') ? null : parseInt(hRaw, 10);
+    if (hour !== null && (isNaN(hour) || hour < 0 || hour > 11)) hour = null;
+    return { name: name, gender: g, cal: cal, y: y, m: m, d: d, hour: hour };
+  }
+
+  function applyInputsToForm(inp) {
+    nickname.value = inp.name || '';
+    setSeg($('segGender'), inp.gender);
+    state.gender = inp.gender;
+    setSeg($('segCal'), inp.cal);
+    state.cal = inp.cal;
+    byear.value = String(inp.y);
+    bmonth.value = String(inp.m);
+    fillDays();
+    bday.value = String(inp.d);
+    btime.value = hourToTimeValue(inp.hour);
+    clearError('nickname'); clearError('gender'); clearError('birth'); clearError('time');
+    updateSelection();
+  }
+
+  /* ================================================================
+     검증
+     ================================================================ */
   function validate() {
     var firstBad = null;
     var cur = current();
@@ -879,12 +1233,33 @@ main{padding-bottom:6px}
       showErr('birth', '생년월일을 모두 골라 주세요.');
       mark(byear, true); mark(bmonth, true); mark(bday, true); ok = false; firstBad = firstBad || byear;
     } else {
-      var now = new Date();
-      var adult = new Date(now.getFullYear() - 14, now.getMonth(), now.getDate());
-      var bd = new Date(y, m - 1, d);
-      if (bd > adult) {
-        showErr('birth', '만 14세 이상만 신청할 수 있어요.');
+      var solarEq = null, dateMsg = '';
+      if (state.cal === '양력') {
+        if (!E.isValidSolar(y, m, d)) dateMsg = '날짜를 다시 확인해 주세요.';
+        else solarEq = { y: y, m: m, d: d };
+      } else {
+        var isLeap = state.cal === '음력(윤달)';
+        if (isLeap && E.leapMonth(y) !== m) {
+          var lm = E.leapMonth(y);
+          dateMsg = y + '년은 윤' + m + '월이 없어요. ' + (lm ? '윤' + lm + '월로 골라 주세요.' : '윤달이 없는 해예요.');
+        } else if (d > E.monthDays(y, m, isLeap)) {
+          dateMsg = y + '년 음력 ' + m + '월은 ' + E.monthDays(y, m, isLeap) + '일까지예요.';
+        } else {
+          solarEq = E.lunarToSolar(y, m, d, isLeap);
+          if (!solarEq) dateMsg = '음력 변환 범위(1930~2050년)를 벗어났어요.';
+        }
+      }
+      if (dateMsg) {
+        showErr('birth', dateMsg);
         mark(byear, true); mark(bmonth, true); mark(bday, true); ok = false; firstBad = firstBad || byear;
+      } else if (solarEq) {
+        var now = new Date();
+        var adult = new Date(now.getFullYear() - 14, now.getMonth(), now.getDate());
+        var bd = new Date(solarEq.y, solarEq.m - 1, solarEq.d);
+        if (bd > adult) {
+          showErr('birth', '만 14세 이상만 신청할 수 있어요.');
+          mark(byear, true); mark(bmonth, true); mark(bday, true); ok = false; firstBad = firstBad || byear;
+        }
       }
     }
     // 태어난 시간
@@ -896,11 +1271,6 @@ main{padding-bottom:6px}
     if (cur.code.needConcern && !concern.value.trim()) {
       showErr('concern', '이 상품은 고민 한 줄이 꼭 필요해요.');
       mark(concern, true); ok = false; firstBad = firstBad || concern;
-    }
-    // 입금자명 (유료)
-    if (cur.code.paid && !payer.value.trim()) {
-      showErr('payer', '입금자명을 적어 주세요. 예: ' + (nickname.value.trim() || '김하늘') + cur.code.codeLabel);
-      mark(payer, true); ok = false; firstBad = firstBad || payer;
     }
     // 동의
     if (!agree.checked) {
@@ -914,10 +1284,261 @@ main{padding-bottom:6px}
     return ok;
   }
 
-  /* ---------------- 결과 만들기 ---------------- */
+  /* ================================================================
+     무료 미니 사주 (0초 즉시 · 만세력 계산)
+     ================================================================ */
+  var freeResultEl = $('freeResult');
+
+  function showSajuError(res) {
+    var msg = '생년월일을 다시 확인해 주세요.';
+    if (res && res.error === 'NO_LEAP_MONTH') msg = '이 해에는 윤' + (parseInt(bmonth.value, 10) || '') + '월이 없어요. 음력으로 다시 골라 주세요.';
+    if (res && res.error === 'INVALID_LUNAR') msg = '음력 ' + (parseInt(bmonth.value, 10) || '') + '월은 ' + res.maxDay + '일까지예요.';
+    if (res && res.error === 'OUT_OF_LUNAR_TABLE') msg = '음력 변환은 1930~2050년 사이만 지원해요.';
+    showErr('birth', msg);
+    mark(byear, true); mark(bmonth, true); mark(bday, true);
+  }
+
+  function renderPillarsTable(p) {
+    var cols = [
+      { label: '시주', p: p.hour, unknown: true },
+      { label: '일주', p: p.day },
+      { label: '월주', p: p.month },
+      { label: '연주', p: p.year }
+    ];
+    var html = '<div class="pillars" role="table" aria-label="사주 네 기둥 (시·일·월·연)">';
+    cols.forEach(function (c) {
+      html += '<div class="pillar' + (c.p ? '' : ' pillar--unknown') + '">';
+      html += '<span class="pillar-lbl">' + c.label + '</span>';
+      if (c.p) {
+        html += '<span class="pillar-char ' + elClass(E.STEMS[c.p.stemIdx].el) + '">' + c.p.stem + '</span>';
+        html += '<span class="pillar-char ' + elClass(E.BRANCHES[c.p.branchIdx].el) + '">' + c.p.branch + '</span>';
+        html += '<span class="pillar-el">' + E.ELEM_NAMES[E.STEMS[c.p.stemIdx].el] + '·' + E.ELEM_NAMES[E.BRANCHES[c.p.branchIdx].el] + '</span>';
+      } else {
+        html += '<span class="pillar-char pillar-q">?</span><span class="pillar-char pillar-q">?</span><span class="pillar-el">시간 모름</span>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function renderOhang(counts) {
+    var maxC = 1;
+    for (var i = 0; i < 5; i++) if (counts[i] > maxC) maxC = counts[i];
+    var html = '<div class="ohang">';
+    for (var e = 0; e < 5; e++) {
+      var pct = counts[e] ? Math.max(Math.round(counts[e] / maxC * 100), 12) : 0;
+      html += '<div class="oh-item">'
+        + '<span class="oh-name ' + elClass(e) + '">' + E.ELEM_NAMES[e] + '</span>'
+        + '<span class="oh-count">' + counts[e] + '</span>'
+        + '<span class="oh-track"><span class="oh-fill ' + fillClass(e) + '" style="width:' + pct + '%"></span></span>'
+        + '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderConvBlock() {
+    var h = '<div class="conv" id="convBlock">';
+    h += '<p class="conv-kicker">더 깊은 풀이</p>';
+    h += '<h4 class="conv-title">더 깊은 2027 정미년 풀이가 궁금하다면?</h4>';
+    h += '<p class="conv-sub">무료 미니 사주보다 훨씬 자세하게, 한 해 전체 흐름을 풀어 드려요.</p>';
+    h += '<div class="pcta" id="paidCta" role="radiogroup" aria-label="유료 풀이 선택">';
+    LINES.slice(1).forEach(function (line) {
+      h += '<div class="pcta-card" data-line="' + line.id + '">';
+      h += '  <div class="pcta-top"><span class="pcta-tag">' + esc(line.tag) + '</span>'
+         + '<span class="pcta-price"><strong>' + line.price.toLocaleString('ko-KR') + '</strong>원</span></div>';
+      h += '  <p class="pcta-name">' + esc(line.cardTitle) + '</p>';
+      h += '  <div class="pcta-opts">';
+      line.codes.forEach(function (c) {
+        h += '<button type="button" class="pcta-opt" data-line="' + line.id + '" data-code="' + esc(c.code) + '" role="radio" aria-checked="false"><b>' + esc(c.code) + '</b>' + esc(c.chip || c.name) + '</button>';
+      });
+      h += '  </div>';
+      h += '</div>';
+    });
+    h += '</div>';
+    h += '<p class="conv-picked" id="convPicked">아래에서 원하는 풀이를 골라 주세요.</p>';
+    h += '<div class="pay-note">💳 신용카드 · 카카오페이 · 네이버페이 · 토스페이 링크결제 (오픈 준비 중)</div>';
+    h += '<button type="button" class="cta cta--conv" id="convBtn"><span aria-hidden="true">💬</span> 카톡으로 결제 링크 요청하기 <span aria-hidden="true">→</span></button>';
+    h += '<p class="conv-desc">카카오톡 1:1 채팅으로 신청서를 보내 주시면 카드·간편결제 링크를 발송해 드립니다. 결제 완료 후 바로 이 페이지에서 전체 풀이 리포트를 열람하고, 카카오톡으로 다시 보기 링크와 내역을 받아보실 수 있어요.</p>';
+    h += '</div>';
+    return h;
+  }
+
+  function renderFreeResult(r, opts) {
+    opts = opts || {};
+    var h = '';
+    h += '<div class="result-head">';
+    if (opts.fromShare) h += '<span class="result-shared">🔗 공유 링크로 불러온 결과예요</span>';
+    h += '  <p class="result-kicker">✦ 무료 미니 사주<span>만세력 계산 결과</span></p>';
+    h += '  <h3 class="result-title" id="freeResultTitle">' + esc(r.name) + '님의 사주 요약</h3>';
+    h += '  <p class="result-date">' + esc(r.dateLine) + '</p>';
+    h += '</div>';
+    h += '<div class="result-body">';
+    h += renderPillarsTable(r.pillars);
+    h += '<p class="result-tag">' + esc(r.tagLine) + '</p>';
+    h += '<div class="result-ohang">'
+       + '<div class="oh-head"><span>오행 (' + r.totalChars + '글자)</span>'
+       + '<span class="oh-sum">' + E.ELEM_NAMES.map(function (n, i) { return n + ' ' + r.counts[i]; }).join(' · ') + '</span></div>'
+       + renderOhang(r.counts) + '</div>';
+    h += '<div class="mini-secs">';
+    r.sections.forEach(function (s) {
+      h += '<div class="mini-sec"><h4><span class="mini-no">' + s.no + '</span>' + esc(s.title) + '</h4><p>' + esc(s.text) + '</p></div>';
+    });
+    h += '</div>';
+    h += '<p class="result-note">전통 명리학을 바탕으로 한 재미·참고용 풀이예요. 절기 경계일은 시진 중심 시각 기준으로 계산했어요.</p>';
+    h += '<div class="share-row">';
+    h += '  <button type="button" class="share-btn share-btn--gold" id="kakaoResultLink"><span aria-hidden="true">💬</span> 카톡으로 내 결과 링크 받아두기</button>';
+    h += '  <button type="button" class="share-btn" id="copyResultLink"><span aria-hidden="true">🔗</span> 내 결과 링크 복사하기</button>';
+    h += '  <p class="share-hint">링크를 열면 입력값이 그대로 복원되고 이 결과 카드가 바로 열려요.</p>';
+    h += '</div>';
+    h += renderConvBlock();
+    h += '</div>';
+    freeResultEl.innerHTML = h;
+    convChoice = null;
+    // 이전 선택 초기화
+  }
+
+  function showFreeResult(instant) {
+    freeResultEl.classList.remove('hidden');
+    void freeResultEl.offsetWidth; // reflow → 페이드인
+    freeResultEl.classList.add('show');
+    freeResultEl.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function runFreeSaju(opts) {
+    opts = opts || {};
+    var inp = getInputs();
+    var res = E.analyze({
+      name: inp.name || '손님', gender: inp.gender, cal: inp.cal,
+      y: inp.y, m: inp.m, d: inp.d, hour: inp.hour
+    });
+    if (!res.ok) { showSajuError(res); return null; }
+    lastFree = res;
+    renderFreeResult(res, opts);
+    showFreeResult(!!opts.fromShare);
+    try { history.replaceState(null, '', buildShareUrl(inp)); } catch (e) {}
+    return res;
+  }
+
+  /* 결과 타임라인: 무료 계산 시간(ms) 측정용 */
+  function timeFreeSaju() {
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var res = runFreeSaju();
+    var t1 = (window.performance && performance.now) ? performance.now() : Date.now();
+    return { ok: !!res, ms: Math.round((t1 - t0) * 10) / 10 };
+  }
+
+  /* ================================================================
+     결과 공유 (URL 복사 / 카톡으로 링크 받아두기)
+     ================================================================ */
+  function currentShareUrl() {
+    if (!lastFree) return buildShareUrl(getInputs());
+    return buildShareUrl(getInputs());
+  }
+
+  function freeResultMessage(r, url) {
+    var L = [];
+    L.push('🌙 [팔자봄 무료 미니 사주]');
+    L.push(r.name + '님의 사주 요약');
+    L.push('· 사주: ' + pillarsKorean(r));
+    L.push('· 한 줄: ' + r.tagLine);
+    L.push('· 오행: ' + E.ELEM_NAMES.map(function (n, i) { return n + ' ' + r.counts[i]; }).join(' · '));
+    L.push('· 행운 키워드: ' + r.sections[3].text);
+    L.push('결과 보기 → ' + url);
+    return L.join('\n');
+  }
+
+  function copyResultLink() {
+    var url = currentShareUrl();
+    copyText(url).then(function (ok) {
+      toast(ok ? '내 결과 링크를 복사했어요 🔗' : '복사가 막혔어요. 주소창의 링크를 복사해 주세요.');
+    });
+    return url;
+  }
+
+  function sendResultLinkKakao() {
+    if (!lastFree) return;
+    var url = currentShareUrl();
+    var msg = freeResultMessage(lastFree, url);
+    openKakaoWithMessage(msg);
+  }
+
+  /* ================================================================
+     결과 카드 안 클릭 처리 (유료 전환 · 공유)
+     ================================================================ */
+  function selectConv(lineId, code) {
+    var line = findLine(lineId);
+    var c = findCode(line, code);
+    convChoice = { lineId: line.id, code: c.code };
+    var opts = freeResultEl.querySelectorAll('.pcta-opt');
+    for (var i = 0; i < opts.length; i++) {
+      var on = opts[i].getAttribute('data-line') === line.id && opts[i].getAttribute('data-code') === c.code;
+      opts[i].classList.toggle('active', on);
+      opts[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    var cards = freeResultEl.querySelectorAll('.pcta-card');
+    for (var j = 0; j < cards.length; j++) cards[j].classList.toggle('selected', cards[j].getAttribute('data-line') === line.id);
+    $('convPicked').innerHTML = '선택한 풀이 · <b>' + esc(c.codeLabel || '') + '</b> ' + esc(c.name) + ' · <b>' + won(line.price) + '</b>';
+  }
+
+  function onConvBtn() {
+    if (!convChoice) {
+      toast('원하는 풀이를 먼저 골라 주세요.');
+      var first = freeResultEl.querySelector('.pcta-card');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    selectLine(convChoice.lineId, convChoice.code);
+    var cur = current();
+    if (cur.code.needConcern && !concern.value.trim()) {
+      showErr('concern', '이 상품은 고민 한 줄이 꼭 필요해요.');
+      mark(concern, true);
+      concern.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { try { concern.focus({ preventScroll: true }); } catch (e) {} }, 450);
+      toast('이 상품은 고민 한 줄이 필요해요. 위 신청서에 적어 주세요.');
+      return;
+    }
+    if (!agree.checked) {
+      showErr('agree', '확인 체크를 눌러 주세요.');
+      agree.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('아래 확인 체크를 먼저 눌러 주세요.');
+      return;
+    }
+    var d = buildPayload();
+    renderDone(d);
+    sendToEndpoint(lastPayload);
+    openKakaoWithMessage(lastPayload.message);
+    productsSec.classList.add('hidden');
+    applySec.classList.add('hidden');
+    doneSec.classList.remove('hidden');
+    doneSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  freeResultEl.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var opt = e.target.closest('.pcta-opt');
+    if (opt) { selectConv(opt.getAttribute('data-line'), opt.getAttribute('data-code')); return; }
+    var card = e.target.closest('.pcta-card');
+    if (card) { var line = findLine(card.getAttribute('data-line')); selectConv(line.id, line.codes[0].code); return; }
+    if (e.target.closest('#convBtn')) { onConvBtn(); return; }
+    if (e.target.closest('#copyResultLink')) { copyResultLink(); return; }
+    if (e.target.closest('#kakaoResultLink')) { sendResultLinkKakao(); return; }
+  });
+
+  /* ================================================================
+     신청서 → 결과/요약
+     ================================================================ */
   function buildPayload() {
     var cur = current();
     var line = cur.line, code = cur.code;
+    var y = parseInt(byear.value, 10), m = parseInt(bmonth.value, 10), d = parseInt(bday.value, 10);
+    var hour = timeToHour(btime.value);
+    var r = null;
+    try {
+      r = E.analyze({ name: nickname.value.trim(), gender: state.gender, cal: calCode(), y: y, m: m, d: d, hour: hour });
+      if (!r.ok) r = null;
+    } catch (e) { r = null; }
     return {
       line: line.id,
       code: code.code,
@@ -928,40 +1549,45 @@ main{padding-bottom:6px}
       paid: !!code.paid,
       nickname: nickname.value.trim(),
       gender: state.gender,
-      birth: byear.value + '년 ' + bmonth.value + '월 ' + bday.value + '일',
+      birth: y + '년 ' + m + '월 ' + d + '일',
       cal: state.cal,
+      calCode: calCode(),
+      y: y, m: m, d: d,
       time: btime.value,
+      hour: hour,
       concern: concern.value.trim(),
-      payer: code.paid ? payer.value.trim() : ''
+      sajuText: r ? pillarsKorean(r) : '',
+      sajuHanja: r ? r.pillarHanja : ''
     };
   }
 
   function buildMessage(d) {
     var L = [];
-    L.push('🌙 [팔자봄 신청서]');
+    L.push('🌙 [팔자봄 유료 신청서]');
     L.push('');
     L.push('· 상품: ' + (d.codeLabel ? d.codeLabel + ' · ' : '') + d.codeName + ' (' + d.priceLabel + ')');
     L.push('· 호칭: ' + d.nickname);
     L.push('· 성별: ' + d.gender);
     L.push('· 생년월일: ' + d.birth + ' (' + d.cal + ')');
     L.push('· 태어난 시간: ' + d.time);
+    if (d.sajuText) L.push('· 사주: ' + d.sajuText);
     if (d.concern) L.push('· 고민 한 줄: ' + d.concern);
-    if (d.paid) L.push('· 입금자명: ' + d.payer);
     L.push('');
+    L.push('→ 카드·간편결제(신용카드·카카오페이·네이버페이·토스페이) 링크를 보내 주세요.');
     L.push('※ 만 14세 이상 확인 · 전통 명리학 기반 재미·참고용');
     return L.join('\n');
   }
 
   function renderDone(d) {
     var rows = [
-      ['상품', (d.codeLabel ? d.codeLabel + ' · ' : '') + d.codeName + '<small>' + d.priceLabel + (d.paid ? ' · 입금 후 1시간 이내 발송' : ' · 무료 1회') + '</small>', true],
+      ['상품', (d.codeLabel ? d.codeLabel + ' · ' : '') + esc(d.codeName) + '<small>' + d.priceLabel + ' · 카드·간편결제 링크 발송</small>', true],
       ['호칭', esc(d.nickname)],
       ['성별', esc(d.gender)],
       ['생년월일', esc(d.birth) + ' (' + esc(d.cal) + ')'],
       ['태어난 시간', esc(d.time)]
     ];
+    if (d.sajuText) rows.push(['사주', esc(d.sajuText)]);
     if (d.concern) rows.push(['고민 한 줄', esc(d.concern)]);
-    if (d.paid) rows.push(['입금자명', esc(d.payer)]);
 
     var html = '';
     rows.forEach(function (r) {
@@ -972,15 +1598,25 @@ main{padding-bottom:6px}
     var msg = buildMessage(d);
     $('copyText').textContent = msg;
     lastPayload = { data: d, message: msg };
+    $('payNotice').classList.add('hidden');
+    $('payNotice').innerHTML = '';
   }
 
-  /* ---------------- 폼 제출 ---------------- */
+  /* ================================================================
+     폼 제출
+     ================================================================ */
   var applyForm = $('applyForm');
   var productsSec = $('products'), applySec = $('apply'), doneSec = $('done');
 
   applyForm.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!validate()) return;
+    var cur = current();
+    if (cur.line.id === 'free') {
+      var res = runFreeSaju();
+      if (res) toast(res.name + '님의 무료 미니 사주가 0초 만에 나왔어요 ✦');
+      return;
+    }
     var d = buildPayload();
     renderDone(d);
     sendToEndpoint(lastPayload);
@@ -1002,13 +1638,295 @@ main{padding-bottom:6px}
     } catch (err) {}
   }
 
-  /* ---------------- 완료 화면 버튼 ---------------- */
+  /* ================================================================
+     결제 API 슬롯 (Cloudflare Workers · PayApp)
+     ================================================================ */
+  function setBtnLoading(btn, on) {
+    if (!btn) return;
+    if (on) { btn.setAttribute('data-loading', '1'); btn.style.opacity = '.7'; btn.disabled = true; }
+    else { btn.removeAttribute('data-loading'); btn.style.opacity = ''; btn.disabled = false; }
+  }
+
+  /**
+   * requestPayAppCheckout(orderPayload)
+   *  - PAYMENT_API_BASE 가 설정돼 있으면 POST {PAYMENT_API_BASE}/api/orders 로 주문을 만들고,
+   *    서버가 PayApp payrequest API 로 발급한 payurl 로 이동합니다.
+   *  - PAYMENT_API_BASE 가 null 이면 가짜 결제창을 띄우지 않고
+   *    "결제 시스템 심사 오픈 준비 중 · 카톡으로 오픈 알림/링크 받기" 안내만 표시합니다.
+   *  - 클라이언트에서 결제 성공을 판단하지 않습니다 (성공 여부는 서버 웹훅 + GET /api/orders 검증만 신뢰).
+   */
+  function requestPayAppCheckout(orderPayload) {
+    var noticeEl = $('payNotice');
+    if (!PAYMENT_API_BASE) {
+      if (noticeEl) {
+        noticeEl.classList.remove('hidden');
+        noticeEl.innerHTML = '<b>결제 시스템 심사 오픈 준비 중 · 카톡으로 오픈 알림/링크 받기</b>'
+          + '<span>카드·간편결제 링크결제는 결제사 심사가 끝나는 대로 열려요. 아래 <span class="pn-em">카톡으로 결제 링크 요청하기</span>를 눌러 신청서를 보내 주시면 오픈 즉시 링크를 보내 드립니다.</span>';
+      }
+      toast('결제 시스템 심사 오픈 준비 중 · 카톡으로 오픈 알림/링크 받기');
+      return Promise.resolve({ ok: false, reason: 'NOT_CONFIGURED' });
+    }
+    if (!orderPayload) orderPayload = lastPayload && lastPayload.data;
+    if (!orderPayload) return Promise.resolve({ ok: false, reason: 'NO_ORDER' });
+
+    var body = {
+      productCode: orderPayload.code,
+      nickname: orderPayload.nickname,
+      gender: orderPayload.gender,
+      birth: { y: orderPayload.y, m: orderPayload.m, d: orderPayload.d, cal: orderPayload.calCode },
+      hour: orderPayload.hour,
+      concern: orderPayload.concern || ''
+    };
+    var btn = $('btnPayNow');
+    setBtnLoading(btn, true);
+    return fetch(PAYMENT_API_BASE.replace(/\/+$/, '') + '/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!res.ok || !data || !data.ok || !data.payurl) {
+          throw new Error((data && data.message) || ('주문 생성 실패 (HTTP ' + res.status + ')'));
+        }
+        window.location.href = data.payurl; // PayApp 결제창으로 이동
+        return { ok: true, payurl: data.payurl, orderId: data.orderId };
+      });
+    }).catch(function (err) {
+      if (noticeEl) {
+        noticeEl.classList.remove('hidden');
+        noticeEl.innerHTML = '<b>결제 페이지를 열지 못했어요</b><span>'
+          + esc(err && err.message ? err.message : '잠시 후 다시 시도해 주세요.')
+          + ' 카카오톡 1:1 채팅으로도 결제 링크를 받아 보실 수 있어요.</span>';
+      }
+      toast('결제 페이지를 열지 못했어요. 잠시 후 다시 시도하거나 카톡으로 요청해 주세요.');
+      return { ok: false, reason: 'REQUEST_ERROR', error: String(err) };
+    }).then(function (r) {
+      setBtnLoading(btn, false);
+      return r;
+    });
+  }
+
+  /* ================================================================
+     결제 후 전체 리포트 (?order=...&token=... 서버 검증)
+     ================================================================ */
+  var paidReportSec = $('paidReport');
+
+  function loadingCard(title, text, spinner) {
+    return '<div class="paid-panel"><div class="paid-loading">'
+      + (spinner ? '<span class="spinner" aria-hidden="true"></span>' : '')
+      + '<b>' + esc(title) + '</b>' + esc(text) + '</div></div>';
+  }
+
+  function paidNoticeCard(title, text, withKakao) {
+    return '<div class="paid-panel"><div class="paid-loading">'
+      + '<b>' + esc(title) + '</b>' + esc(text) + '</div>'
+      + (withKakao ? '<a class="cta cta--done" href="' + KAKAO_URL + '" target="_blank" rel="noopener"><span aria-hidden="true">💬</span><span>카카오톡 1:1 채팅으로 문의하기</span></a>' : '')
+      + '<div class="done-actions"><button type="button" class="ghost" id="paidHome">← 처음으로</button></div></div>';
+  }
+
+  function renderPaidSajuStrip(r) {
+    var h = '<div class="paid-panel"><h3 class="paid-sec-title" style="margin:0 0 9px;font-family:var(--serif);font-size:16.5px;color:var(--ink)">사주 네 기둥 · 오행</h3>';
+    h += renderPillarsTable(r.pillars);
+    h += '<p class="result-tag" style="margin-top:9px">' + esc(r.tagLine) + '</p>';
+    h += '<div class="result-ohang">'
+      + '<div class="oh-head"><span>오행 (' + r.totalChars + '글자)</span>'
+      + '<span class="oh-sum">' + E.ELEM_NAMES.map(function (n, i) { return n + ' ' + r.counts[i]; }).join(' · ') + '</span></div>'
+      + renderOhang(r.counts) + '</div>';
+    h += '<p class="result-note">' + esc(r.dateLine) + '</p></div>';
+    return h;
+  }
+
+  /**
+   * renderPaidReportShell(payload)
+   *  - 서버가 검증해 내려준 결제 완료 데이터(payload.state === 'paid')만 전체 리포트를 렌더링합니다.
+   *  - URL 의 paid=true 같은 클라이언트 파라미터는 절대 신뢰하지 않습니다.
+   */
+  function renderPaidReportShell(payload) {
+    var box = $('paidReportBody');
+    var st = (payload && payload.state) || 'loading';
+
+    if (st === 'loading') {
+      box.innerHTML = loadingCard('결제 확인 중이에요', '서버에서 결제 완료를 확인하고 있어요. 잠시만 기다려 주세요.', true);
+      return;
+    }
+    if (st === 'not_configured') {
+      box.innerHTML = paidNoticeCard('결제 확인 서버 연결 준비 중', '아직 결제 확인 서버가 연결되지 않아 리포트를 열 수 없어요. 결제하셨다면 카카오톡 1:1 채팅으로 문의해 주세요.', true);
+      bindPaidHome();
+      return;
+    }
+    if (st === 'pending') {
+      box.innerHTML = loadingCard('결제 완료를 확인하고 있어요', '카카오톡 결제 알림이 도착하면 잠시 뒤 자동으로 열려요. 잠시만 기다려 주세요.', true);
+      return;
+    }
+    if (st === 'locked') {
+      box.innerHTML = paidNoticeCard('열람 권한을 확인할 수 없어요', '링크가 올바른지 확인해 주세요. 결제하셨다면 카카오톡 1:1 채팅으로 문의해 주세요.', true);
+      bindPaidHome();
+      return;
+    }
+    if (st === 'not_found' || st === 'error') {
+      box.innerHTML = paidNoticeCard('리포트를 불러오지 못했어요', payload && payload.message ? payload.message : '주문을 찾을 수 없어요. 잠시 후 다시 시도해 주세요.', true);
+      bindPaidHome();
+      return;
+    }
+
+    // st === 'paid' — 서버 검증 완료
+    var d = payload;
+    var cust = d.customer || {};
+    var product = d.product || {};
+    var name = cust.nickname || d.nickname || '고객';
+    var html = '';
+    html += '<div class="paid-head">';
+    html += '  <p class="paid-badge">✦ 결제 완료 · 전체 풀이 리포트</p>';
+    html += '  <h2 class="paid-title" id="paidReportTitle">' + esc(name) + '님의 2027 정미년 풀이</h2>';
+    html += '  <p class="paid-meta">' + esc((product.code ? product.code + ' · ' : '') + (product.name || '') + (product.price ? ' · ' + won(product.price) : '') + (d.orderId ? ' · 주문번호 ' + d.orderId : '')) + '</p>';
+    html += '</div>';
+
+    // 사주 요약: 서버가 내려준 saju 가 있으면 그대로, 없으면 고객 생년월일로 클라이언트 계산(표시용)
+    var sajuR = null;
+    if (d.saju && d.saju.pillars) sajuR = d.saju;
+    if (!sajuR && cust && cust.birth && cust.birth.y) {
+      try {
+        var a = E.analyze({ name: name, gender: cust.gender || '', cal: cust.birth.cal || 'solar', y: cust.birth.y, m: cust.birth.m, d: cust.birth.d, hour: (cust.hour === undefined ? null : cust.hour) });
+        if (a.ok) sajuR = a;
+      } catch (e) {}
+    }
+    if (sajuR) html += renderPaidSajuStrip(sajuR);
+
+    var report = d.report || null;
+    html += '<div class="paid-panel">';
+    if (report && report.sections && report.sections.length) {
+      report.sections.forEach(function (s) {
+        html += '<section class="paid-sec"><h3>' + esc(s.heading || s.title || '') + '</h3><p>' + esc(s.body || s.text || '').replace(/\n/g, '<br>') + '</p></section>';
+      });
+    } else if (report && report.body) {
+      html += '<section class="paid-sec"><h3>' + esc(report.title || '2027 정미년 풀이') + '</h3><p>' + esc(report.body).replace(/\n/g, '<br>') + '</p></section>';
+    } else {
+      html += '<div class="paid-loading"><b>결제는 확인됐어요</b>리포트 본문을 준비하고 있어요. 잠시 후 이 페이지를 새로고침해 주세요.</div>';
+    }
+    html += '</div>';
+
+    html += '<div class="paid-actions">';
+    html += '  <button type="button" class="share-btn share-btn--gold" id="kakaoPaidLink"><span aria-hidden="true">💬</span> 카톡으로 다시 보기 링크·내역 받기</button>';
+    html += '  <button type="button" class="share-btn" id="copyPaidLink"><span aria-hidden="true">🔗</span> 다시 보기 링크 복사하기</button>';
+    html += '</div>';
+    html += '<p class="result-note">전통 명리학을 바탕으로 한 재미·참고용 풀이예요.</p>';
+    html += '<div class="done-actions"><button type="button" class="ghost" id="paidHome">← 처음으로</button></div>';
+    box.innerHTML = html;
+    bindPaidReportButtons(d);
+    bindPaidHome();
+  }
+
+  function bindPaidHome() {
+    var h = $('paidHome');
+    if (h) h.addEventListener('click', function () { location.href = location.pathname; });
+  }
+
+  function bindPaidReportButtons(d) {
+    var viewUrl = location.href;
+    var copy = $('copyPaidLink');
+    if (copy) copy.addEventListener('click', function () {
+      copyText(viewUrl).then(function (ok) { toast(ok ? '다시 보기 링크를 복사했어요 🔗' : '복사가 막혔어요. 주소창의 링크를 복사해 주세요.'); });
+    });
+    var kakao = $('kakaoPaidLink');
+    if (kakao) kakao.addEventListener('click', function () {
+      var name = (d.customer && d.customer.nickname) || d.nickname || '고객';
+      var orderId = d.orderId || '';
+      var msg = ['🌙 [팔자봄 다시 보기]', name + '님의 2027 정미년 풀이', '· 주문번호: ' + orderId, '· 다시 보기 → ' + viewUrl].join('\n');
+      openKakaoWithMessage(msg);
+    });
+  }
+
+  /**
+   * loadPaidReportIfTokenPresent()
+   *  - URL 에 ?order=...&token=... 이 있으면 GET {PAYMENT_API_BASE}/api/orders/{order}?token={token} 로
+   *    서버 검증을 거쳐 status === 'paid' 일 때만 전체 리포트를 해제합니다.
+   *  - PAYMENT_API_BASE 가 null 이면 "결제 확인 서버 연결 준비 중" 안내만 보여 줍니다.
+   *  - ?paid=true 같은 조작 파라미터는 읽지도, 믿지도 않습니다.
+   */
+  function loadPaidReportIfTokenPresent() {
+    var params;
+    try { params = new URLSearchParams(location.search); } catch (e) { return Promise.resolve(false); }
+    var order = params.get('order');
+    var token = params.get('token');
+    if (!order || !token) return Promise.resolve(false);
+
+    productsSec.classList.add('hidden');
+    applySec.classList.add('hidden');
+    doneSec.classList.add('hidden');
+    paidReportSec.classList.remove('hidden');
+    paidReportSec.scrollIntoView({ behavior: 'auto', block: 'start' });
+    renderPaidReportShell({ state: 'loading' });
+
+    if (!PAYMENT_API_BASE) {
+      renderPaidReportShell({ state: 'not_configured', order: order });
+      return Promise.resolve(true);
+    }
+
+    var base = PAYMENT_API_BASE.replace(/\/+$/, '');
+    var url = base + '/api/orders/' + encodeURIComponent(order) + '?token=' + encodeURIComponent(token);
+    var MAX_TRIES = 6;
+    function attempt(n) {
+      return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (data) {
+          if (res.ok && data && data.status === 'paid') {
+            data.state = 'paid';
+            renderPaidReportShell(data);
+            return true;
+          }
+          if (data && data.status === 'pending') {
+            renderPaidReportShell({ state: 'pending', order: order });
+            if (n + 1 < MAX_TRIES) {
+              return new Promise(function (resolve) { setTimeout(resolve, 2000); }).then(function () { return attempt(n + 1); });
+            }
+            return true;
+          }
+          if (res.status === 404) { renderPaidReportShell({ state: 'not_found' }); return true; }
+          if (res.status === 401 || res.status === 403) { renderPaidReportShell({ state: 'locked' }); return true; }
+          renderPaidReportShell({ state: 'error', message: (data && data.message) || ('결제 확인 실패 (HTTP ' + res.status + ')') });
+          return true;
+        });
+      }).catch(function () {
+        renderPaidReportShell({ state: 'error', message: '네트워크 오류로 결제 확인에 실패했어요. 잠시 후 다시 시도해 주세요.' });
+        return true;
+      });
+    }
+    return attempt(0);
+  }
+
+  /* ================================================================
+     전체 풀이 예시(고정 샘플) 모달
+     ================================================================ */
+  var sampleModal = $('sampleModal');
+  function openSample() {
+    sampleModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSample() {
+    sampleModal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  $('openSample').addEventListener('click', openSample);
+  $('sampleClose').addEventListener('click', closeSample);
+  $('sampleCloseBottom').addEventListener('click', closeSample);
+  $('sampleBackdrop').addEventListener('click', closeSample);
+  $('sampleToFree').addEventListener('click', function () {
+    closeSample();
+    selectLine('free');
+    applySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !sampleModal.classList.contains('hidden')) closeSample();
+  });
+
+  /* ================================================================
+     완료 화면 버튼
+     ================================================================ */
   var toastEl = $('toast'), toastTimer = null;
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3400);
   }
 
   function legacyCopy(text) {
@@ -1040,6 +1958,22 @@ main{padding-bottom:6px}
     });
   }
 
+  function highlightKakaoLink() {
+    var link = $('kakaoOpenLink');
+    if (link) { link.style.color = '#7a2d33'; link.style.fontWeight = '700'; }
+  }
+
+  // 메시지 복사 + 카카오톡 1:1 채팅 열기
+  function openKakaoWithMessage(msg) {
+    var win = null;
+    try { win = window.open(KAKAO_URL, '_blank'); } catch (e) { win = null; }
+    return copyText(msg).then(function (ok) {
+      toast(ok ? '복사 완료! 카카오톡 채팅방으로 이동합니다 🌙' : '복사가 막혔어요. 아래 내용을 길게 눌러 복사한 뒤 채팅방에 붙여넣어 주세요.');
+      if (!win) highlightKakaoLink();
+      return ok;
+    });
+  }
+
   $('copyPreview').addEventListener('click', function () {
     if (!lastPayload) return;
     copyText(lastPayload.message).then(function (ok) {
@@ -1056,21 +1990,11 @@ main{padding-bottom:6px}
 
   $('btnCopyOpen').addEventListener('click', function () {
     if (!lastPayload) return;
-    var win = null;
-    try { win = window.open(KAKAO_URL, '_blank'); } catch (e) { win = null; }
-    copyText(lastPayload.message).then(function (ok) {
-      if (ok) {
-        toast('복사 완료! 카카오톡 채팅방으로 이동합니다 🌙');
-      } else {
-        toast('복사가 막혔어요. 아래 내용을 길게 눌러 복사한 뒤 채팅방에 붙여넣어 주세요.');
-      }
-      if (!win) {
-        // 새 창이 막힌 경우를 대비해 직접 열기 링크를 강조
-        var link = $('kakaoOpenLink');
-        link.style.color = '#7a2d33';
-        link.style.fontWeight = '700';
-      }
-    });
+    openKakaoWithMessage(lastPayload.message);
+  });
+
+  $('btnPayNow').addEventListener('click', function () {
+    requestPayAppCheckout(lastPayload && lastPayload.data);
   });
 
   $('btnEdit').addEventListener('click', function () {
@@ -1089,15 +2013,39 @@ main{padding-bottom:6px}
     applySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  /* 내부 테스트용 훅 (외부에서 상태를 읽을 때 사용) */
+  /* ---- 테스트용 훅 (외부에서 상태·계산을 검증할 때 사용) ---- */
   window.__paljabom = {
-    getState: function () { return { state: state, payload: lastPayload && lastPayload.data, message: lastPayload && lastPayload.message }; }
+    getState: function () {
+      return { state: state, convChoice: convChoice, payload: lastPayload && lastPayload.data, message: lastPayload && lastPayload.message };
+    },
+    getLastFree: function () { return lastFree; },
+    analyze: function (inp) { return E.analyze(inp); },
+    engine: E,
+    timeFreeSaju: timeFreeSaju,
+    buildShareUrl: function () { return currentShareUrl(); },
+    requestPayAppCheckout: requestPayAppCheckout,
+    loadPaidReportIfTokenPresent: loadPaidReportIfTokenPresent,
+    renderPaidReportShell: renderPaidReportShell,
+    PAYMENT_API_BASE: function () { return PAYMENT_API_BASE; }
   };
 
-  /* ---------------- 초기화 ---------------- */
+  /* ================================================================
+     초기화
+     ================================================================ */
   renderProducts();
   updateSelection();
   $('concernCount').textContent = '0 / 80';
+
+  // 1) ?order=&token= 이 있으면 서버 검증 리포트 화면을 먼저 처리
+  // 2) 없고 ?r=1 공유 링크면 입력값 복원 후 무료 미니 사주 결과를 바로 펼침
+  loadPaidReportIfTokenPresent().then(function (isPaidFlow) {
+    if (isPaidFlow) return;
+    var inp = readShareParams();
+    if (inp) {
+      applyInputsToForm(inp);
+      runFreeSaju({ fromShare: true });
+    }
+  });
 })();
 </script>
 </body>
