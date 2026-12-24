@@ -98,6 +98,7 @@ body{
 .eyebrow{margin:4px 0 9px;font-size:10.5px;font-weight:700;letter-spacing:.3em;color:var(--gold)}
 .hero h1{margin:0;font-family:var(--serif);font-weight:800;font-size:29px;line-height:1.36;letter-spacing:-.01em;color:#fcf8ec;text-shadow:0 2px 18px rgba(0,0,0,.25)}
 .hero h1 em{font-style:normal;color:var(--gold)}
+.hero h1.hero-q{font-size:26px;line-height:1.44;word-break:keep-all}
 .hero-copy{margin:12px 0 22px;font-family:var(--body);font-size:13.5px;line-height:1.75;color:rgba(247,242,230,.74)}
 
 .cta{
@@ -313,7 +314,8 @@ main{padding-bottom:6px}
 .conv-picked{margin:10px 0 0;font-family:var(--sans);font-size:11.5px;font-weight:600;line-height:1.5;color:rgba(247,242,230,.78)}
 .conv-picked b{color:var(--gold);font-weight:800}
 .pay-note{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(226,190,118,.1);font-family:var(--sans);font-size:11px;font-weight:700;line-height:1.5;color:var(--gold);text-align:center}
-.cta--conv{display:flex;margin:11px auto 0;height:50px;font-size:15px}
+.cta--conv{display:flex;margin:11px auto 0;min-height:50px;height:auto;padding:11px 18px;font-size:15px;line-height:1.38}
+.cta--conv .cta-2l{display:block}
 .conv-desc{margin:10px 0 0;font-family:var(--sans);font-size:11px;line-height:1.65;color:rgba(247,242,230,.62)}
 
 /* ---------- 전체 풀이 예시(샘플) 버튼·모달 ---------- */
@@ -458,7 +460,7 @@ main{padding-bottom:6px}
     </div>
 
     <p class="eyebrow">2027 정미년 · 신년운세</p>
-    <h1>팔자봄 · 2027 정미년<br><em>사주 리포트</em></h1>
+    <h1 class="hero-q">2027년, 내 사주에 찾아올<br><em>기회와 조심해야 할 순간</em>은<br>언제일까요?</h1>
     <p class="hero-copy">만세력으로 정확하게, 풀이는 따뜻하게.<br>여덟 글자에 담긴 한 해의 흐름을 읽어 드려요.</p>
 
     <button class="cta" id="heroCta" type="button">
@@ -1359,7 +1361,7 @@ main{padding-bottom:6px}
     h += '</div>';
     h += '<p class="conv-picked" id="convPicked">아래에서 원하는 풀이를 골라 주세요.</p>';
     h += '<div class="pay-note">💳 신용카드 · 카카오페이 · 네이버페이 · 토스페이 링크결제 (오픈 준비 중)</div>';
-    h += '<button type="button" class="cta cta--conv" id="convBtn"><span aria-hidden="true">💬</span> 카톡으로 결제 링크 요청하기 <span aria-hidden="true">→</span></button>';
+    h += '<button type="button" class="cta cta--conv" id="convBtn"><span class="cta-2l">무료로 본 흐름을,<br>한 해 전체 풀이로 이어 보기 <span class="cta-arrow" aria-hidden="true">→</span></span></button>';
     h += '<p class="conv-desc">카카오톡 1:1 채팅으로 신청서를 보내 주시면 카드·간편결제 링크를 발송해 드립니다. 결제 완료 후 바로 이 페이지에서 전체 풀이 리포트를 열람하고, 카카오톡으로 다시 보기 링크와 내역을 받아보실 수 있어요.</p>';
     h += '</div>';
     return h;
